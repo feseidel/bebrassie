@@ -1,0 +1,1731 @@
+{
+  "played_round": [
+    "dict"
+  ],
+  "played_round._id": [
+    "str"
+  ],
+  "played_round.roundRating": [
+    "int"
+  ],
+  "played_round.scoreOnly": [
+    "bool"
+  ],
+  "played_round.signedRound": [
+    "bool"
+  ],
+  "played_round.signedRoundOnce": [
+    "bool"
+  ],
+  "played_round.course": [
+    "str"
+  ],
+  "played_round.user": [
+    "str"
+  ],
+  "played_round.courseTee": [
+    "str"
+  ],
+  "played_round.pinPositions": [
+    "dict"
+  ],
+  "played_round.pinPositions.0": [
+    "dict"
+  ],
+  "played_round.pinPositions.0.type": [
+    "str"
+  ],
+  "played_round.pinPositions.0.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.0.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.1": [
+    "dict"
+  ],
+  "played_round.pinPositions.1.type": [
+    "str"
+  ],
+  "played_round.pinPositions.1.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.1.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.2": [
+    "dict"
+  ],
+  "played_round.pinPositions.2.type": [
+    "str"
+  ],
+  "played_round.pinPositions.2.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.2.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.3": [
+    "dict"
+  ],
+  "played_round.pinPositions.3.type": [
+    "str"
+  ],
+  "played_round.pinPositions.3.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.3.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.4": [
+    "dict"
+  ],
+  "played_round.pinPositions.4.type": [
+    "str"
+  ],
+  "played_round.pinPositions.4.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.4.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.5": [
+    "dict"
+  ],
+  "played_round.pinPositions.5.type": [
+    "str"
+  ],
+  "played_round.pinPositions.5.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.5.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.6": [
+    "dict"
+  ],
+  "played_round.pinPositions.6.type": [
+    "str"
+  ],
+  "played_round.pinPositions.6.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.6.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.7": [
+    "dict"
+  ],
+  "played_round.pinPositions.7.type": [
+    "str"
+  ],
+  "played_round.pinPositions.7.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.7.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.8": [
+    "dict"
+  ],
+  "played_round.pinPositions.8.type": [
+    "str"
+  ],
+  "played_round.pinPositions.8.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.8.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.9": [
+    "dict"
+  ],
+  "played_round.pinPositions.9.type": [
+    "str"
+  ],
+  "played_round.pinPositions.9.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.9.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.10": [
+    "dict"
+  ],
+  "played_round.pinPositions.10.type": [
+    "str"
+  ],
+  "played_round.pinPositions.10.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.10.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.11": [
+    "dict"
+  ],
+  "played_round.pinPositions.11.type": [
+    "str"
+  ],
+  "played_round.pinPositions.11.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.11.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.12": [
+    "dict"
+  ],
+  "played_round.pinPositions.12.type": [
+    "str"
+  ],
+  "played_round.pinPositions.12.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.12.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "played_round.pinPositions.13": [
+    "dict"
+  ],
+  "played_round.pinPositions.13.type": [
+    "str"
+  ],
+  "played_round.pinPositions.13.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.13.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.14": [
+    "dict"
+  ],
+  "played_round.pinPositions.14.type": [
+    "str"
+  ],
+  "played_round.pinPositions.14.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.14.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.15": [
+    "dict"
+  ],
+  "played_round.pinPositions.15.type": [
+    "str"
+  ],
+  "played_round.pinPositions.15.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.15.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.16": [
+    "dict"
+  ],
+  "played_round.pinPositions.16.type": [
+    "str"
+  ],
+  "played_round.pinPositions.16.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.16.coordinates[]": [
+    "list"
+  ],
+  "played_round.pinPositions.17": [
+    "dict"
+  ],
+  "played_round.pinPositions.17.type": [
+    "str"
+  ],
+  "played_round.pinPositions.17.coordinates": [
+    "list"
+  ],
+  "played_round.pinPositions.17.coordinates[]": [
+    "list"
+  ],
+  "played_round.roundType": [
+    "str"
+  ],
+  "played_round.scorecard": [
+    "str"
+  ],
+  "played_round.sharedHoles": [
+    "list"
+  ],
+  "played_round.sharedHoles[]": [
+    "list"
+  ],
+  "played_round.clubs": [
+    "list"
+  ],
+  "played_round.clubs[]": [
+    "str",
+    "list"
+  ],
+  "played_round.parCounts": [
+    "list"
+  ],
+  "played_round.parCounts[]": [
+    "list"
+  ],
+  "played_round.parCounts[].par": [
+    "int"
+  ],
+  "played_round.parCounts[].count": [
+    "int"
+  ],
+  "played_round.parCounts[]._id": [
+    "str"
+  ],
+  "played_round.createdAt": [
+    "str"
+  ],
+  "played_round.updatedAt": [
+    "str"
+  ],
+  "played_round.__v": [
+    "int"
+  ],
+  "played_round.weather": [
+    "dict"
+  ],
+  "played_round.weather.temperature": [
+    "float"
+  ],
+  "played_round.weather.pressure": [
+    "int"
+  ],
+  "played_round.weather.humidity": [
+    "int"
+  ],
+  "played_round.weather.windSpeed": [
+    "float"
+  ],
+  "played_round.weather.windDeg": [
+    "int"
+  ],
+  "played_round.weather.openweatherIcon": [
+    "str"
+  ],
+  "played_round.weather.openweatherId": [
+    "int"
+  ],
+  "played_round.weather.openweatherText": [
+    "str"
+  ],
+  "played_round.weather.openweatherDescription": [
+    "str"
+  ],
+  "played_round.clubsDistances": [
+    "dict"
+  ],
+  "played_round.clubsDistances.5730b6ccfc70f6a85989a6a5": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d0fc70f6a85989ae5f": [
+    "int"
+  ],
+  "played_round.clubsDistances.5730b6d1fc70f6a85989afef": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d2fc70f6a85989b2b1": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d4fc70f6a85989b6d2": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d4fc70f6a85989b9cd": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d5fc70f6a85989bace": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d6fc70f6a85989bd9c": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d6fc70f6a85989bea0": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d7fc70f6a85989c16f": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d7fc70f6a85989c272": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d8fc70f6a85989c543": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d8fc70f6a85989c644": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6d9fc70f6a85989c914": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6dbfc70f6a85989cce2": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e0fc70f6a85989dfef": [
+    "int"
+  ],
+  "played_round.clubsDistances.5730b6e0fc70f6a85989e080": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e0fc70f6a85989e09a": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e1fc70f6a85989e22d": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e1fc70f6a85989e59a": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e2fc70f6a85989e6fe": [
+    "int"
+  ],
+  "played_round.clubsDistances.5730b6e2fc70f6a85989e7ba": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e3fc70f6a85989eba7": [
+    "float"
+  ],
+  "played_round.clubsDistances.5730b6e4fc70f6a85989f15b": [
+    "float"
+  ],
+  "played_round.clubsDistances.5829d28386d43e7f1d260779": [
+    "int"
+  ],
+  "played_round.clubsDistances.5829d28386d43e7f1d26077a": [
+    "int"
+  ],
+  "played_round.clubsDistances.5829d28386d43e7f1d26077b": [
+    "int"
+  ],
+  "played_round.clubsDistances.5829d28386d43e7f1d26083f": [
+    "float"
+  ],
+  "played_round.clubsDistances.58e503852066c32950b82023": [
+    "int"
+  ],
+  "played_round.clubsDistances.58e503852066c32950b82025": [
+    "int"
+  ],
+  "played_round.clubsDistances.58e503852066c32950b82026": [
+    "int"
+  ],
+  "played_round.clubsDistances.58e503852066c32950b82027": [
+    "int"
+  ],
+  "played_round.clubsDistances.58e503852066c32950b82028": [
+    "int"
+  ],
+  "played_round.clubsDistances.58e503852066c32950b82029": [
+    "int"
+  ],
+  "played_round.clubsDistances.5e3d3b75a7cc8315ab244b28": [
+    "int"
+  ],
+  "played_round.clubsDistances.5e3d3b75a7cc8315ab244b2b": [
+    "int"
+  ],
+  "played_round.clubsDistances.5f1340158e4915781b0991ec": [
+    "int"
+  ],
+  "played_round.clubsDistances.61dd83b673006f6df896e74e": [
+    "int"
+  ],
+  "played_round.clubsDistances.61dd992173006f6df89700a1": [
+    "int"
+  ],
+  "played_round.clubsDistances.61dd992173006f6df89700a2": [
+    "int"
+  ],
+  "played_round.clubsDistances.6401ec3d080769cbe4350665": [
+    "int"
+  ],
+  "played_round.clubsDistances.6401ec3d080769cbe4350666": [
+    "int"
+  ],
+  "played_round.clubsDistances.6401ec3d080769cbe4350668": [
+    "int"
+  ],
+  "played_round.clubsDistances.6401ec3d080769cbe4350675": [
+    "int"
+  ],
+  "played_round.clubsDistances.6401ec3d080769cbe4350676": [
+    "int"
+  ],
+  "played_round.clubsDistances.6401ec3d080769cbe4350677": [
+    "int"
+  ],
+  "played_round.clubsDistances.65a65b5dfc6e1c9ade0978f8": [
+    "int"
+  ],
+  "played_round.clubsDistances.66124e53b5a28cdfafb4951f": [
+    "int"
+  ],
+  "played_round.clubsDistances.66124e53b5a28cdfafb49522": [
+    "int"
+  ],
+  "played_round.clubsDistances.66124e53b5a28cdfafb49525": [
+    "int"
+  ],
+  "played_round.clubsDistances.671b2f78eba9c56f082906a1": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e4ffd1921a07acf05d6bb": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d71e": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d720": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d722": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d776": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d777": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d779": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d785": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d786": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d787": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d7ad": [
+    "int"
+  ],
+  "played_round.clubsDistances.677e53f51921a07acf05d7ae": [
+    "int"
+  ],
+  "played_round.clubsDistances.67b601c828064f132f4bcce7": [
+    "int"
+  ],
+  "played_round.clubsDistances.67b601c828064f132f4bcce8": [
+    "int"
+  ],
+  "played_round.clubsDistances.67b601c828064f132f4bcce9": [
+    "int"
+  ],
+  "played_round.clubsDistances.687a5e33bda627b6da62b376": [
+    "int"
+  ],
+  "played_round.clubsDistances.687a5e33bda627b6da62b377": [
+    "int"
+  ],
+  "played_round.clubsDistances.687a5e33bda627b6da62b37b": [
+    "int"
+  ],
+  "played_round.clubsDistances.687a5e33bda627b6da62b37d": [
+    "int"
+  ],
+  "played_round.clubsDistances.687a5e33bda627b6da62b380": [
+    "int"
+  ],
+  "played_round.clubsDistances.699bf541bda627b6da75f32e": [
+    "int"
+  ],
+  "played_round.clubsDistances.699bf541bda627b6da75f332": [
+    "int"
+  ],
+  "played_round.clubsDistances.699bf541bda627b6da75f339": [
+    "int"
+  ],
+  "played_round.percentCompleted": [
+    "int"
+  ],
+  "played_round.totalHoles": [
+    "int"
+  ],
+  "played_round.totalShots": [
+    "int"
+  ],
+  "played_round.totalToPar": [
+    "int"
+  ],
+  "played_round.averageSpeed": [
+    "float"
+  ],
+  "played_round.batteryFinish": [
+    "int"
+  ],
+  "played_round.batteryStart": [
+    "int"
+  ],
+  "played_round.burnedCalories": [
+    "int"
+  ],
+  "played_round.finishedAt": [
+    "str"
+  ],
+  "played_round.note": [
+    "str"
+  ],
+  "played_round.startedAt": [
+    "str"
+  ],
+  "played_round.usedDevice": [
+    "str"
+  ],
+  "played_round.userAgent": [
+    "str"
+  ],
+  "played_round.walkedDistance": [
+    "int"
+  ],
+  "played_round.walkedSteps": [
+    "int"
+  ],
+  "played_round.waterConsumption": [
+    "int"
+  ],
+  "played_round.startHole": [
+    "str"
+  ],
+  "played_round.useForHci": [
+    "bool"
+  ],
+  "played_round.strokesGained": [
+    "dict"
+  ],
+  "played_round.strokesGained.PGA": [
+    "float"
+  ],
+  "played_round.strokesGained.LPGA": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN1": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN3": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN5": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN7": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN9": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN18": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN27": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN36": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN1": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN3": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN5": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN7": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN9": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN18": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN27": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN36": [
+    "float"
+  ],
+  "played_round.strokesGained.MEN_SCRATCH": [
+    "float"
+  ],
+  "played_round.strokesGained.WOMEN_SCRATCH": [
+    "float"
+  ],
+  "played_round.firAvg": [
+    "int"
+  ],
+  "played_round.girAvg": [
+    "float"
+  ],
+  "played_round.hciAvg10": [
+    "float"
+  ],
+  "played_round.firAvg10": [
+    "float"
+  ],
+  "played_round.girAvg10": [
+    "float"
+  ],
+  "played_round.sgAvg10": [
+    "float"
+  ],
+  "played_round.wttAvg10": [
+    "float"
+  ],
+  "played_round.hasAiReport": [
+    "bool"
+  ],
+  "played_round.aiReportId": [
+    "str"
+  ],
+  "course": [
+    "dict"
+  ],
+  "course._id": [
+    "str"
+  ],
+  "course.name": [
+    "str"
+  ],
+  "course.golfClub": [
+    "str"
+  ],
+  "course.deprecated": [
+    "bool"
+  ],
+  "course.courseData": [
+    "dict"
+  ],
+  "course.courseData.course": [
+    "str"
+  ],
+  "course.courseData.details": [
+    "str"
+  ],
+  "course.courseData.tees": [
+    "str"
+  ],
+  "course.courseData.scorecard": [
+    "str"
+  ],
+  "course.courseData.gps": [
+    "str"
+  ],
+  "course.checkedAt": [
+    "str"
+  ],
+  "course.createdAt": [
+    "str"
+  ],
+  "course.updatedAt": [
+    "str"
+  ],
+  "course.__v": [
+    "int"
+  ],
+  "course.rating": [
+    "float"
+  ],
+  "course.address": [
+    "str"
+  ],
+  "course.holes": [
+    "int"
+  ],
+  "user": [
+    "dict"
+  ],
+  "user._id": [
+    "str"
+  ],
+  "user.preferences": [
+    "dict"
+  ],
+  "user.preferences.unitOfLength": [
+    "str"
+  ],
+  "user.preferences.temperatureUnit": [
+    "str"
+  ],
+  "user.preferences.zeroBased": [
+    "bool"
+  ],
+  "user.preferences.profilePublic": [
+    "bool"
+  ],
+  "user.preferences.userMails": [
+    "bool"
+  ],
+  "user.preferences.editRoundMail": [
+    "bool"
+  ],
+  "user.preferences.marketingMail": [
+    "bool"
+  ],
+  "user.userRole": [
+    "str"
+  ],
+  "user.clubs": [
+    "list"
+  ],
+  "user.clubs[]": [
+    "list"
+  ],
+  "user.clubs[]._id": [
+    "str"
+  ],
+  "user.clubs[].clubType": [
+    "str"
+  ],
+  "user.clubs[].clubName": [
+    "str"
+  ],
+  "user.clubs[].clubShortcut": [
+    "str"
+  ],
+  "user.clubs[].manufacturerName": [
+    "str"
+  ],
+  "user.clubs[].isDefault": [
+    "bool"
+  ],
+  "user.clubs[].inDefaultUserBag": [
+    "bool"
+  ],
+  "user.clubs[].createdAt": [
+    "str"
+  ],
+  "user.clubs[].updatedAt": [
+    "str"
+  ],
+  "user.clubs[].__v": [
+    "int"
+  ],
+  "user.clubs[].isLatestProduct": [
+    "bool"
+  ],
+  "user.clubsInUse": [
+    "list"
+  ],
+  "user.clubsInUse[]": [
+    "str",
+    "list"
+  ],
+  "user.firstname": [
+    "str"
+  ],
+  "user.lastname": [
+    "str"
+  ],
+  "user.email": [
+    "str"
+  ],
+  "user.nationality": [
+    "str"
+  ],
+  "user.gender": [
+    "str"
+  ],
+  "user.proPlayerType": [
+    "str"
+  ],
+  "user.createdAt": [
+    "str"
+  ],
+  "user.updatedAt": [
+    "str"
+  ],
+  "user.__v": [
+    "int"
+  ],
+  "user.clubsDistances": [
+    "dict"
+  ],
+  "user.clubsDistances.5730b6ccfc70f6a85989a6a5": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d0fc70f6a85989ae5f": [
+    "int"
+  ],
+  "user.clubsDistances.5730b6d1fc70f6a85989afef": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d2fc70f6a85989b2b1": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d4fc70f6a85989b6d2": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d4fc70f6a85989b9cd": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d5fc70f6a85989bace": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d6fc70f6a85989bd9c": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d6fc70f6a85989bea0": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d7fc70f6a85989c16f": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d7fc70f6a85989c272": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d8fc70f6a85989c543": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d8fc70f6a85989c644": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6d9fc70f6a85989c914": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6dbfc70f6a85989cce2": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e0fc70f6a85989dfef": [
+    "int"
+  ],
+  "user.clubsDistances.5730b6e0fc70f6a85989e080": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e0fc70f6a85989e09a": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e1fc70f6a85989e22d": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e1fc70f6a85989e59a": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e2fc70f6a85989e6fe": [
+    "int"
+  ],
+  "user.clubsDistances.5730b6e2fc70f6a85989e7ba": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e3fc70f6a85989eba7": [
+    "float"
+  ],
+  "user.clubsDistances.5730b6e4fc70f6a85989f15b": [
+    "float"
+  ],
+  "user.clubsDistances.5829d28386d43e7f1d260779": [
+    "int"
+  ],
+  "user.clubsDistances.5829d28386d43e7f1d26077a": [
+    "int"
+  ],
+  "user.clubsDistances.5829d28386d43e7f1d26077b": [
+    "int"
+  ],
+  "user.clubsDistances.5829d28386d43e7f1d26083f": [
+    "float"
+  ],
+  "user.clubsDistances.58e503852066c32950b82023": [
+    "int"
+  ],
+  "user.clubsDistances.58e503852066c32950b82025": [
+    "int"
+  ],
+  "user.clubsDistances.58e503852066c32950b82026": [
+    "int"
+  ],
+  "user.clubsDistances.58e503852066c32950b82027": [
+    "int"
+  ],
+  "user.clubsDistances.58e503852066c32950b82028": [
+    "int"
+  ],
+  "user.clubsDistances.58e503852066c32950b82029": [
+    "int"
+  ],
+  "user.clubsDistances.5e3d3b75a7cc8315ab244b28": [
+    "int"
+  ],
+  "user.clubsDistances.5e3d3b75a7cc8315ab244b2b": [
+    "int"
+  ],
+  "user.clubsDistances.5f1340158e4915781b0991ec": [
+    "int"
+  ],
+  "user.clubsDistances.61dd83b673006f6df896e74e": [
+    "int"
+  ],
+  "user.clubsDistances.61dd992173006f6df89700a1": [
+    "int"
+  ],
+  "user.clubsDistances.61dd992173006f6df89700a2": [
+    "int"
+  ],
+  "user.clubsDistances.6401ec3d080769cbe4350665": [
+    "int"
+  ],
+  "user.clubsDistances.6401ec3d080769cbe4350666": [
+    "int"
+  ],
+  "user.clubsDistances.6401ec3d080769cbe4350668": [
+    "int"
+  ],
+  "user.clubsDistances.6401ec3d080769cbe4350675": [
+    "int"
+  ],
+  "user.clubsDistances.6401ec3d080769cbe4350676": [
+    "int"
+  ],
+  "user.clubsDistances.6401ec3d080769cbe4350677": [
+    "int"
+  ],
+  "user.clubsDistances.65a65b5dfc6e1c9ade0978f8": [
+    "int"
+  ],
+  "user.clubsDistances.66124e53b5a28cdfafb4951f": [
+    "int"
+  ],
+  "user.clubsDistances.66124e53b5a28cdfafb49522": [
+    "int"
+  ],
+  "user.clubsDistances.66124e53b5a28cdfafb49525": [
+    "int"
+  ],
+  "user.clubsDistances.671b2f78eba9c56f082906a1": [
+    "int"
+  ],
+  "user.clubsDistances.677e4ffd1921a07acf05d6bb": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d71e": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d720": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d722": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d776": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d777": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d779": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d785": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d786": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d787": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d7ad": [
+    "int"
+  ],
+  "user.clubsDistances.677e53f51921a07acf05d7ae": [
+    "int"
+  ],
+  "user.clubsDistances.67b601c828064f132f4bcce7": [
+    "int"
+  ],
+  "user.clubsDistances.67b601c828064f132f4bcce8": [
+    "int"
+  ],
+  "user.clubsDistances.67b601c828064f132f4bcce9": [
+    "int"
+  ],
+  "user.clubsDistances.687a5e33bda627b6da62b376": [
+    "int"
+  ],
+  "user.clubsDistances.687a5e33bda627b6da62b377": [
+    "int"
+  ],
+  "user.clubsDistances.687a5e33bda627b6da62b37b": [
+    "int"
+  ],
+  "user.clubsDistances.687a5e33bda627b6da62b37d": [
+    "int"
+  ],
+  "user.clubsDistances.687a5e33bda627b6da62b380": [
+    "int"
+  ],
+  "user.clubsDistances.699bf541bda627b6da75f32e": [
+    "int"
+  ],
+  "user.clubsDistances.699bf541bda627b6da75f332": [
+    "int"
+  ],
+  "user.clubsDistances.699bf541bda627b6da75f339": [
+    "int"
+  ],
+  "user.image": [
+    "str"
+  ],
+  "user.profileCompletenessPercent": [
+    "int"
+  ],
+  "user.birthDate": [
+    "str"
+  ],
+  "user.homeTee": [
+    "str"
+  ],
+  "user.homeCourse": [
+    "str"
+  ],
+  "user.lang": [
+    "str"
+  ],
+  "user.verified": [
+    "bool"
+  ],
+  "user.handedness": [
+    "str"
+  ],
+  "user.initialHci": [
+    "int"
+  ],
+  "user.notifications": [
+    "list"
+  ],
+  "user.notifications[]": [
+    "list"
+  ],
+  "user.notifications[].type": [
+    "str"
+  ],
+  "user.notifications[].email": [
+    "bool"
+  ],
+  "user.notifications[].notification": [
+    "bool"
+  ],
+  "user.notifications[]._id": [
+    "str"
+  ],
+  "course_tee": [
+    "dict"
+  ],
+  "course_tee._id": [
+    "str"
+  ],
+  "course_tee.color": [
+    "str"
+  ],
+  "course_tee.totalPar": [
+    "int"
+  ],
+  "course_tee.distanceToGreen": [
+    "int"
+  ],
+  "course_tee.course": [
+    "str"
+  ],
+  "course_tee.locations": [
+    "list"
+  ],
+  "course_tee.locations[]": [
+    "list"
+  ],
+  "course_tee.locations[].type": [
+    "str"
+  ],
+  "course_tee.locations[].coordinates": [
+    "list"
+  ],
+  "course_tee.locations[].coordinates[]": [
+    "float",
+    "list"
+  ],
+  "course_tee.teeboxShapes": [
+    "list"
+  ],
+  "course_tee.teeboxShapes[]": [
+    "list"
+  ],
+  "course_tee.teeboxShapes[].type": [
+    "str"
+  ],
+  "course_tee.teeboxShapes[].coordinates": [
+    "list"
+  ],
+  "course_tee.teeboxShapes[].coordinates[]": [
+    "list"
+  ],
+  "course_tee.teeboxShapes[].coordinates[][]": [
+    "list"
+  ],
+  "course_tee.teeboxShapes[].coordinates[][][]": [
+    "float",
+    "list"
+  ],
+  "course_tee.teeboxShapes[]._id": [
+    "str"
+  ],
+  "course_tee.distance1To9": [
+    "int"
+  ],
+  "course_tee.distance10To18": [
+    "int"
+  ],
+  "course_tee.colorName": [
+    "str"
+  ],
+  "course_tee.name": [
+    "str"
+  ],
+  "course_tee.ratingMen": [
+    "float"
+  ],
+  "course_tee.ratingWomen": [
+    "int"
+  ],
+  "course_tee.slopeMen": [
+    "int"
+  ],
+  "course_tee.slopeWomen": [
+    "int"
+  ],
+  "course_tee.createdAt": [
+    "str"
+  ],
+  "course_tee.updatedAt": [
+    "str"
+  ],
+  "course_tee.__v": [
+    "int"
+  ],
+  "course_holes": [
+    "list"
+  ],
+  "course_holes[]": [
+    "list"
+  ],
+  "course_holes[]._id": [
+    "str"
+  ],
+  "course_holes[].holeNumber": [
+    "int"
+  ],
+  "course_holes[].parMen": [
+    "int"
+  ],
+  "course_holes[].parWomen": [
+    "int"
+  ],
+  "course_holes[].handicapMan": [
+    "int"
+  ],
+  "course_holes[].handicapWomen": [
+    "int"
+  ],
+  "course_holes[].location": [
+    "dict"
+  ],
+  "course_holes[].location.type": [
+    "str"
+  ],
+  "course_holes[].location.coordinates": [
+    "list"
+  ],
+  "course_holes[].location.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "course_holes[].courseTee": [
+    "str"
+  ],
+  "course_holes[].course": [
+    "str"
+  ],
+  "course_holes[].distanceToGreen": [
+    "int"
+  ],
+  "course_holes[].createdAt": [
+    "str"
+  ],
+  "course_holes[].updatedAt": [
+    "str"
+  ],
+  "course_holes[].__v": [
+    "int"
+  ],
+  "shots": [
+    "list"
+  ],
+  "shots[]": [
+    "list"
+  ],
+  "shots[]._id": [
+    "str"
+  ],
+  "shots[].courseHole": [
+    "str"
+  ],
+  "shots[].number": [
+    "int"
+  ],
+  "shots[].playedRound": [
+    "str"
+  ],
+  "shots[].user": [
+    "str"
+  ],
+  "shots[].verified": [
+    "bool"
+  ],
+  "shots[].__v": [
+    "int"
+  ],
+  "shots[].calculatedDistance": [
+    "float",
+    "int"
+  ],
+  "shots[].club": [
+    "str"
+  ],
+  "shots[].createdAt": [
+    "str"
+  ],
+  "shots[].destination": [
+    "dict"
+  ],
+  "shots[].destination.type": [
+    "str"
+  ],
+  "shots[].destination.coordinates": [
+    "list"
+  ],
+  "shots[].destination.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "shots[].elevation": [
+    "float",
+    "int"
+  ],
+  "shots[].location": [
+    "dict"
+  ],
+  "shots[].location.type": [
+    "str"
+  ],
+  "shots[].location.coordinates": [
+    "list"
+  ],
+  "shots[].location.coordinates[]": [
+    "float",
+    "list"
+  ],
+  "shots[].remainingDistance": [
+    "float",
+    "int"
+  ],
+  "shots[].shotFrom": [
+    "str"
+  ],
+  "shots[].shotTo": [
+    "str"
+  ],
+  "shots[].shotType": [
+    "str"
+  ],
+  "shots[].source": [
+    "str"
+  ],
+  "shots[].updatedAt": [
+    "str"
+  ],
+  "shots[].deviation": [
+    "dict"
+  ],
+  "shots[].deviation.xDeviation": [
+    "float",
+    "int"
+  ],
+  "shots[].deviation.yDeviation": [
+    "float",
+    "int"
+  ],
+  "shots[].deviation.degree": [
+    "float",
+    "int"
+  ],
+  "shots[].strokesGained": [
+    "dict"
+  ],
+  "shots[].strokesGained.PGA": [
+    "float"
+  ],
+  "shots[].strokesGained.LPGA": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN1": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN3": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN5": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN7": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN9": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN18": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN27": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN36": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN1": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN3": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN5": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN7": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN9": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN18": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN27": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN36": [
+    "float"
+  ],
+  "shots[].strokesGained.MEN_SCRATCH": [
+    "float"
+  ],
+  "shots[].strokesGained.WOMEN_SCRATCH": [
+    "float"
+  ],
+  "shots[].strokesGainedType": [
+    "str"
+  ],
+  "sg_map": [
+    "dict"
+  ],
+  "clubs": [
+    "list"
+  ],
+  "clubs[]": [
+    "list"
+  ],
+  "clubs[]._id": [
+    "str"
+  ],
+  "clubs[].clubType": [
+    "str"
+  ],
+  "clubs[].clubName": [
+    "str"
+  ],
+  "clubs[].clubShortcut": [
+    "str"
+  ],
+  "clubs[].manufacturerName": [
+    "str"
+  ],
+  "clubs[].isDefault": [
+    "bool"
+  ],
+  "clubs[].inDefaultUserBag": [
+    "bool"
+  ],
+  "clubs[].createdAt": [
+    "str"
+  ],
+  "clubs[].updatedAt": [
+    "str"
+  ],
+  "clubs[].__v": [
+    "int"
+  ],
+  "clubs[].isLatestProduct": [
+    "bool"
+  ],
+  "club_map": [
+    "dict"
+  ],
+  "club_map.677e4ffd1921a07acf05d6bb": [
+    "str"
+  ],
+  "club_map.67b601c828064f132f4bcce7": [
+    "str"
+  ],
+  "club_map.67b601c828064f132f4bcce8": [
+    "str"
+  ],
+  "club_map.67b601c828064f132f4bcce9": [
+    "str"
+  ],
+  "club_map.687a5e33bda627b6da62b376": [
+    "str"
+  ],
+  "club_map.687a5e33bda627b6da62b37d": [
+    "str"
+  ],
+  "club_map.687a5e33bda627b6da62b377": [
+    "str"
+  ],
+  "club_map.687a5e33bda627b6da62b380": [
+    "str"
+  ],
+  "club_map.687a5e33bda627b6da62b37b": [
+    "str"
+  ],
+  "club_map.699bf541bda627b6da75f32e": [
+    "str"
+  ],
+  "club_map.699bf541bda627b6da75f332": [
+    "str"
+  ],
+  "club_map.699bf541bda627b6da75f339": [
+    "str"
+  ],
+  "club_map.66b47e56f700c204fa71a531": [
+    "str"
+  ],
+  "club_map.5730b6e4fc70f6a85989f15b": [
+    "str"
+  ],
+  "club_map.5e3d3b75a7cc8315ab244b2b": [
+    "str"
+  ],
+  "club_map.65a65b5dfc6e1c9ade0978f8": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d71e": [
+    "str"
+  ],
+  "club_map.5730b6e3fc70f6a85989eba7": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d720": [
+    "str"
+  ],
+  "club_map.5730b6ccfc70f6a85989a6a5": [
+    "str"
+  ],
+  "club_map.5730b6e2fc70f6a85989e6fe": [
+    "str"
+  ],
+  "club_map.5730b6e2fc70f6a85989e7ba": [
+    "str"
+  ],
+  "club_map.5f1340158e4915781b0991ec": [
+    "str"
+  ],
+  "club_map.61dd83b673006f6df896e74e": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d722": [
+    "str"
+  ],
+  "club_map.5730b6e1fc70f6a85989e59a": [
+    "str"
+  ],
+  "club_map.5e3d3b75a7cc8315ab244b28": [
+    "str"
+  ],
+  "club_map.5730b6e1fc70f6a85989e22d": [
+    "str"
+  ],
+  "club_map.5730b6e0fc70f6a85989dfef": [
+    "str"
+  ],
+  "club_map.5730b6e0fc70f6a85989e080": [
+    "str"
+  ],
+  "club_map.5730b6e0fc70f6a85989e09a": [
+    "str"
+  ],
+  "club_map.61dd992173006f6df89700a2": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d7ad": [
+    "str"
+  ],
+  "club_map.61dd992173006f6df89700a1": [
+    "str"
+  ],
+  "club_map.671b2f78eba9c56f082906a1": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d7ae": [
+    "str"
+  ],
+  "club_map.5730b6dbfc70f6a85989cce2": [
+    "str"
+  ],
+  "club_map.5730b6d9fc70f6a85989c914": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b82029": [
+    "str"
+  ],
+  "club_map.6401ec3d080769cbe4350675": [
+    "str"
+  ],
+  "club_map.5730b6d8fc70f6a85989c543": [
+    "str"
+  ],
+  "club_map.5730b6d8fc70f6a85989c644": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b82028": [
+    "str"
+  ],
+  "club_map.6401ec3d080769cbe4350676": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d785": [
+    "str"
+  ],
+  "club_map.5730b6d7fc70f6a85989c16f": [
+    "str"
+  ],
+  "club_map.5730b6d7fc70f6a85989c272": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b82027": [
+    "str"
+  ],
+  "club_map.6401ec3d080769cbe4350677": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d786": [
+    "str"
+  ],
+  "club_map.5730b6d6fc70f6a85989bd9c": [
+    "str"
+  ],
+  "club_map.5730b6d6fc70f6a85989bea0": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b82026": [
+    "str"
+  ],
+  "club_map.6401ec3d080769cbe4350665": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d787": [
+    "str"
+  ],
+  "club_map.5730b6d4fc70f6a85989b9cd": [
+    "str"
+  ],
+  "club_map.5730b6d5fc70f6a85989bace": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b82025": [
+    "str"
+  ],
+  "club_map.6401ec3d080769cbe4350666": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d776": [
+    "str"
+  ],
+  "club_map.5730b6d4fc70f6a85989b6d2": [
+    "str"
+  ],
+  "club_map.5829d28386d43e7f1d26083f": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b82023": [
+    "str"
+  ],
+  "club_map.6401ec3d080769cbe4350668": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d777": [
+    "str"
+  ],
+  "club_map.66124e53b5a28cdfafb4951f": [
+    "str"
+  ],
+  "club_map.677e53f51921a07acf05d779": [
+    "str"
+  ],
+  "club_map.5829d28386d43e7f1d260779": [
+    "str"
+  ],
+  "club_map.5730b6d2fc70f6a85989b2b1": [
+    "str"
+  ],
+  "club_map.5829d28386d43e7f1d26077a": [
+    "str"
+  ],
+  "club_map.66124e53b5a28cdfafb49522": [
+    "str"
+  ],
+  "club_map.5730b6d0fc70f6a85989ae5f": [
+    "str"
+  ],
+  "club_map.5730b6d1fc70f6a85989afef": [
+    "str"
+  ],
+  "club_map.5829d28386d43e7f1d26077b": [
+    "str"
+  ],
+  "club_map.66124e53b5a28cdfafb49525": [
+    "str"
+  ],
+  "club_map.5730b6cffc70f6a85989ad37": [
+    "str"
+  ],
+  "club_map.58e503852066c32950b8204d": [
+    "str"
+  ],
+  "club_map.5c64118b3cb84d64692248fa": [
+    "str"
+  ],
+  "club_map.5c64118b3cb84d6469224962": [
+    "str"
+  ],
+  "par_sum": [
+    "int"
+  ],
+  "distance_sum": [
+    "int"
+  ]
+}

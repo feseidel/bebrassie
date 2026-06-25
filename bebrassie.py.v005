@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import os
+import argparse
+from collections import defaultdict
+from typing import Dict, Any, List, Optional
+
+import requests
+
+from renderer.header import render_header
+from renderer.scorecard import render_scorecard
+from renderer.shots import render_shots
+
+from logic.fir import compute_fir
+from logic.gir import compute_gir
+from logic.scrambling import compute_scrambling
+from logic.sg import compute_sg_per_hole, compute_sg_sums
+from logic.stableford import compute_stableford
+
+BASE_URL = "https://app.bebrassie.com"
+COOKIE_FILE = ".bebrassie_cookie"
+__signature__ = "BEBRASSIE-FINAL-FRANK-MAIN"
+
+
+# ---------------------------------------------------------
+# Cookie laden
+# ---------------------------------------------------------
+def load_cookie_header(cookie_path: str = COOKIE_FILE) -> str:
+    if not os.path.exists(cookie_path):
+        raise RuntimeError(f"Cookie-Datei nicht gefunden: {cookie_path}")
+    with open(cookie_path, "r", encoding="utf-8") as f:
+        raw = f.read().strip()
+    if not raw:
+        raise RuntimeError("Cookie-Datei ist leer")
+
+    if "=" in raw:
+        return raw  # kompletter Cookie
+    return f"beBrassieApp={raw}"  # nur Token
+
+
+# ---------------------------------------------------------
+# API Helper
+# ---------------------------------------------------------
+def get_json(path: str, cookie_header: str, params: Optional[Dict[str, Any]] = None) -> Any:
+    if not path.startswith("/"):
+        path = "/" + path
+    url = f"{BASE_URL}{path}"
+    headers = {"Cookie": cookie_header}
+    r = requests.get(url, headers=headers, params=params or {})
+    r.raise_for_status()
+    return r.json().get("data")
+
+
+# ---------------------------------------------------------
+# API Loader
+# ---------------------------------------------------------
+def fetch_played_round(round_id: str, cookie_header: str) -> Dict[str, Any]:
+    data = get_json(f"/api/v1/PlayedRound/{round_id}", cookie_header)
+    if not data:
+        raise RuntimeError(f"Runde nicht gefunden: {round_id}")
+    return data
+
+
+def fetch_course(course_id: Any, cookie_header: str) -> Dict[str, Any]:
+    if not course_id:
+        return {}
+    return get_json(f"/api/v1/Course/{course_id}", cookie_header) or {}
+
+
+def fetch_course_tee(tee_id: Any, cookie_header: str) -> Dict[str, Any]:
+    if not tee_id:
+        return {}
+    return get_json(f"/api/v1/CourseTee/{tee_id}", cookie_header) or {}
+
+
+# ---------------------------------------------------------
+# HOLE-ID FIX — robust, stabil, API-sicher
+# ---------------------------------------------------------
+def fetch_course_holes(
+    played_round: Dict[str, Any],
+    course: Dict[str, Any],
+    course_tee: Dict[str, Any],
+    cookie_header: str,
+) -> Dict[int, Dict[str, Any]]:
+
+    holes_by_no: Dict[int, Dict[str, Any]] = {}
+
+    # 1) Hole-IDs aus PlayedRound (immer korrekt!)
+    hole_ids = (
+        played_round.get("courseHoles")
+        or played_round.get("holes")
+        or played_round.get("courseHole")
+    )
+
+    # 2) Fallback: Tee
+    if not hole_ids:
+        hole_ids = course_tee.get("holes") or course_tee.get("courseHoles")
+
+    # 3) Fallback: Course
+    if not hole_ids:
+        hole_ids = course.get("holes") or course.get("courseHoles")
+
+    # 4) Robust machen: immer Liste
+    if isinstance(hole_ids, (int, str)):
+        hole_ids = [hole_ids]
+    elif hole_ids is None:
+        hole_ids = []
+    elif not isinstance(hole_ids, list):
+        hole_ids = list(hole_ids)
+
+    # 5) Nur echte Mongo-IDs akzeptieren (24 hex chars)
+    def is_valid_id(x: Any) -> bool:
+        if not isinstance(x, str):
+            return False
+        return len(x) == 24 and all(c in "0123456789abcdef" for c in x.lower())
+
+    hole_ids = [hid for hid in hole_ids if is_valid_id(hid)]
+
+    # 6) Jetzt erst API-Requests
+    for hid in hole_ids:
+        h = get_json(f"/api/v1/CourseHole/{hid}", cookie_header)
+        if not h:
+            continue
+        hn = (
+            h.get("holeNumber")
+            or h.get("number")
+            or h.get("hole")
+        )
+        if not hn:
+            continue
+        holes_by_no[int(hn)] = h
+
+    return holes_by_no
+
+
+# ---------------------------------------------------------
+# Shots + SG (mit SG-Fix)
+# ---------------------------------------------------------
+def fetch_shots(round_id: str, cookie_header: str) -> List[Dict[str, Any]]:
+    data = get_json("/api/v1/Shot", cookie_header, params={"round": round_id})
+    return data or []
+
+
+def fetch_sg(round_id: str, cookie_header: str) -> Dict[str, float]:
+    try:
+        data = get_json("/api/v1/SG", cookie_header, params={"round": round_id}) or []
+    except requests.HTTPError as e:
+        if e.response is not None and e.response.status_code == 404:
+            return {}  # SG existiert nicht → einfach ohne SG weiter
+        raise
+
+    sg_map: Dict[str, float] = {}
+
+    for entry in data:
+        shot_id = (
+            entry.get("shot")
+            or entry.get("shotId")
+            or entry.get("_id")
+        )
+        if not shot_id:
+            continue
+
+        val = (
+            entry.get("sg")
+            or entry.get("value")
+            or entry.get("strokesGained")
+            or 0.0
+        )
+
+        try:
+            sg_map[str(shot_id)] = float(val)
+        except Exception:
+            continue
+
+    return sg_map
+
+
+def group_shots_by_hole(shots: List[Dict[str, Any]]) -> Dict[int, List[Dict[str, Any]]]:
+    by_hole: Dict[int, List[Dict[str, Any]]] = defaultdict(list)
+    for s in shots:
+        hn = s.get("holeNumber") or s.get("hole")
+        if not hn:
+            continue
+        by_hole[int(hn)].append(s)
+    return by_hole
+
+
+# ---------------------------------------------------------
+# Club-Map (minimal)
+# ---------------------------------------------------------
+def build_club_map_from_shots(shots: List[Dict[str, Any]]) -> Dict[str, str]:
+    club_map: Dict[str, str] = {}
+    for s in shots:
+        cid = s.get("club") or s.get("clubId")
+        if not cid:
+            continue
+        cid_str = str(cid)
+        if cid_str not in club_map:
+            club_map[cid_str] = cid_str
+    return club_map
+
+
+# ---------------------------------------------------------
+# Header-Daten
+# ---------------------------------------------------------
+def build_header_data(
+    played_round: Dict[str, Any],
+    course: Dict[str, Any],
+    course_tee: Dict[str, Any],
+    sg_sums: Dict[str, float],
+    fir_pct: float,
+    gir_pct: float,
+    scrambling_pct: float,
+    total_gross: int,
+    total_net: int,
+) -> Dict[str, Any]:
+
+    course_name = course.get("name") or "Unbekannter Platz"
+    addr_parts = [
+        course.get("street", ""),
+        course.get("zip", ""),
+        course.get("city", ""),
+        course.get("country", ""),
+    ]
+    course_address = ", ".join(p for p in addr_parts if p)
+
+    stats = {
+        "fir": fir_pct,
+        "gir": gir_pct,
+        "scrambling": scrambling_pct,
+    }
+
+    stableford_header = {
+        "total_gross": total_gross,
+        "total_net": total_net,
+    }
+
+    return {
+        "played_round": played_round,
+        "course_tee": course_tee,
+        "course_name": course_name,
+        "course_address": course_address,
+        "sg_totals": sg_sums,
+        "stats": stats,
+        "stableford": stableford_header,
+    }
+
+
+# ---------------------------------------------------------
+# CLI
+# ---------------------------------------------------------
+def build_argparser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        description="Bebrassie – vollständige Rundenauswertung (Header, Scorecard, Shots)"
+    )
+    p.add_argument("round_id", help="ID der Runde")
+    return p
+
+
+# ---------------------------------------------------------
+# MAIN
+# ---------------------------------------------------------
+def main() -> None:
+    parser = build_argparser()
+    args = parser.parse_args()
+
+    cookie_header = load_cookie_header()
+
+    # 1) Runde laden
+    played_round = fetch_played_round(args.round_id, cookie_header)
+
+    # 2) Course + Tee laden
+    course_id = played_round.get("course")
+    tee_id = played_round.get("courseTee") or played_round.get("tee")
+    course = fetch_course(course_id, cookie_header)
+    course_tee = fetch_course_tee(tee_id, cookie_header)
+
+    # 3) Holes laden (mit Fix)
+    holes_by_no = fetch_course_holes(played_round, course, course_tee, cookie_header)
+
+    # 4) Shots laden + gruppieren
+    shots = fetch_shots(args.round_id, cookie_header)
+    shots_by_hole = group_shots_by_hole(shots)
+
+    # 5) SG laden + pro Loch berechnen
+    sg_map = fetch_sg(args.round_id, cookie_header)
+    sg_per_hole = compute_sg_per_hole(shots_by_hole, sg_map)
+    sg_sums = compute_sg_sums(sg_per_hole)
+    sg_total_round_men18 = sg_sums.get("total", 0.0)
+
+    # 6) FIR / GIR / Scrambling
+    fir_hits, fir_possible, fir_per_hole = compute_fir(holes_by_no, shots_by_hole)
+    gir_hits, total_holes, gir_per_hole = compute_gir(holes_by_no, shots_by_hole)
+    scrambling_made, scrambling_chances = compute_scrambling(
+        holes_by_no, shots_by_hole, gir_per_hole
+    )
+
+    fir_pct = (fir_hits / fir_possible * 100) if fir_possible else 0.0
+    gir_pct = (gir_hits / total_holes * 100) if total_holes else 0.0
+    scrambling_pct = (
+        (scrambling_made / scrambling_chances * 100) if scrambling_chances else 0.0
+    )
+
+    # 7) Stableford
+    stableford = compute_stableford(played_round, holes_by_no, shots_by_hole)
+    total_gross = stableford.get("total_gross", 0)
+    total_net = stableford.get("total_net", 0)
+
+    # 8) Club-Map
+    club_map = build_club_map_from_shots(shots)
+
+    # 9) Expected-Map (leer)
+    expected_map: Dict[str, float] = {}
+
+    # 10) Header
+    header_data = build_header_data(
+        played_round,
+        course,
+        course_tee,
+        sg_sums,
+        fir_pct,
+        gir_pct,
+        scrambling_pct,
+        total_gross,
+        total_net,
+    )
+    render_header(header_data)
+
+    # 11) Scorecard
+    render_scorecard(
+        played_round=played_round,
+        holes_by_no=holes_by_no,
+        shots_by_hole=shots_by_hole,
+        sg_per_hole=sg_per_hole,
+        fir_per_hole=fir_per_hole,
+        gir_per_hole=gir_per_hole,
+        stableford=stableford,
+        sg_sums=sg_sums,
+        sg_total_round_men18=sg_total_round_men18,
+        fir_hits=fir_hits,
+        fir_possible=fir_possible,
+        gir_hits=gir_hits,
+        total_holes=total_holes,
+        scrambling_made=scrambling_made,
+        scrambling_chances=scrambling_chances,
+    )
+
+    # 12) Shots
+    render_shots(
+        played_round=played_round,
+        holes_by_no=holes_by_no,
+        shots_by_hole=shots_by_hole,
+        sg_map=sg_map,
+        club_map=club_map,
+        expected_map=expected_map,
+    )
+
+
+if __name__ == "__main__":
+    main()
+

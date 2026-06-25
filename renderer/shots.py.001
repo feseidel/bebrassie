@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+from typing import Dict, Any, List
+
+from util.colors import BOLD, RESET, colorize
+from util.geo import haversine
+from util.weather import translate_shot_type, translate_from_to
+
+__version__ = "1.0.0"
+__signature__ = "BEBRASSIE-FINAL-FRANK"
+
+
+def render_shots(
+    played_round: Dict[str, Any],
+    holes_by_no: Dict[int, Dict[str, Any]],
+    shots_by_hole: Dict[int, List[Dict[str, Any]]],
+    sg_map: Dict[str, float],
+    club_map: Dict[str, str],
+) -> None:
+
+    pin_positions = played_round.get("pinPositions", {})
+
+    for hn in sorted(holes_by_no.keys()):
+        if hn not in shots_by_hole:
+            continue
+
+        loch_shots = sorted(
+            shots_by_hole.get(hn, []),
+            key=lambda x: x.get("number", 0)
+        )
+
+        print(f"{BOLD}Loch {hn}{RESET}")
+
+        pin = pin_positions.get(str(hn - 1), {})
+        pin_coords = pin.get("coordinates") if pin else None
+
+        for idx, s in enumerate(loch_shots, start=1):
+
+            sg = float(sg_map.get(str(s.get("_id")), 0.0))
+            stype = translate_shot_type(s.get("shotType", "Unbekannt"))
+
+            club_obj = s.get("club")
+            if isinstance(club_obj, str):
+                club_id = club_obj
+            elif isinstance(club_obj, dict):
+                club_id = club_obj.get("_id")
+            else:
+                club_id = None
+            club_label = club_map.get(club_id, "Unbekannt")
+
+            sf = translate_from_to(s.get("shotFrom", ""))
+            st = translate_from_to(s.get("shotTo", ""))
+
+            loc = s.get("location", {}).get("coordinates")
+            dst = s.get("destination", {}).get("coordinates")
+            dist = haversine((loc[0], loc[1]), (dst[0], dst[1])) if loc and dst else 0.0
+
+            if pin_coords and dst:
+                pin_dist = haversine(
+                    (dst[0], dst[1]),
+                    (pin_coords[0], pin_coords[1])
+                )
+            else:
+                pin_dist = None
+
+            z1 = s.get("location", {}).get("z")
+            z2 = s.get("destination", {}).get("z")
+            dh = (z2 - z1) if (z1 is not None and z2 is not None) else None
+
+            raw = (
+                f"ID={s.get('_id')}, num={s.get('number')}, "
+                f"type={s.get('shotType')}, from={s.get('shotFrom')}, "
+                f"to={s.get('shotTo')}, club={club_id}, loc={loc}, dst={dst}"
+            )
+
+            pin_str = f"{pin_dist:7.1f} m" if pin_dist is not None else "   –    "
+            dh_str = f"{dh:+5.1f} m" if dh is not None else "   –   "
+
+            print(
+                f"{idx:>2} | "
+                f"{stype:<14} | "
+                f"{club_label:<20} | "
+                f"{sf:<10} | "
+                f"{st:<10} | "
+                f"{dist:7.1f} m | "
+                f"{pin_str} | "
+                f"{dh_str} | "
+                f"{colorize(sg):>6} | "
+                f"{raw}"
+            )
+
+        print()
+
+
+# EOF — BEBRASSIE-FINAL-FRANK — do not edit below this line
+

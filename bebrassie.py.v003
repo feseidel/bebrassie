@@ -1,0 +1,136 @@
+import requests
+import math
+import json
+import urllib.parse
+
+
+class BebrassieClient:
+    BASE = "https://www.bebrassie.com/api/v1/"
+
+    def __init__(self):
+        self.session = requests.Session()
+
+    def api_get(self, path):
+        url = self.BASE + path
+        r = self.session.get(url)
+        r.raise_for_status()
+        return r.json()
+
+    # ---------------------------------------------------------
+    # Runde laden
+    # ---------------------------------------------------------
+    def get_round_by_id(self, round_id):
+        return self.api_get(f"PlayedRound/{round_id}")
+
+    # ---------------------------------------------------------
+    # Shots laden
+    # ---------------------------------------------------------
+    def get_shots_for_round(self, round_id):
+        query_obj = {"round": round_id}
+        query_json = json.dumps(query_obj)
+        query_encoded = urllib.parse.quote(query_json)
+        path = f"Shot?limit=999&query={query_encoded}"
+        resp = self.api_get(path)
+        return resp.get("data", [])
+
+    # ---------------------------------------------------------
+    # SG laden
+    # ---------------------------------------------------------
+    def get_sg_for_round(self, round_id):
+        resp = self.api_get(f"calc-temp-strokes-gained?round={round_id}")
+        return resp.get("data", {}).get("strokesGained", {})
+
+    # ---------------------------------------------------------
+    # Deviation laden (korrigierte Endposition)
+    # ---------------------------------------------------------
+    def get_deviation_for_round(self, round_id):
+        resp = self.api_get(f"calc-temp-deviation?round={round_id}")
+        return resp.get("data", {}).get("deviation", {})
+
+    # ---------------------------------------------------------
+    # Clubs laden (automatisch für jeden Spieler)
+    # ---------------------------------------------------------
+    def get_clubs(self):
+        resp = self.api_get("Club")
+        clubs = resp.get("data", [])
+        club_map = {}
+
+        for c in clubs:
+            cid = c.get("_id")
+            shortcut = c.get("clubShortcut", "")
+            name = c.get("clubName", "")
+            if cid:
+                club_map[cid] = f"{shortcut} – {name}"
+
+        return club_map
+
+    # ---------------------------------------------------------
+    # Distanz berechnen (Haversine)
+    # ---------------------------------------------------------
+    def calculate_distance(self, start, end):
+        if not start or not end:
+            return None
+
+        lon1, lat1 = start
+        lon2, lat2 = end
+
+        R = 6371000  # Erdradius in Metern
+        phi1 = math.radians(lat1)
+        phi2 = math.radians(lat2)
+        dphi = math.radians(lat2 - lat1)
+        dlambda = math.radians(lon2 - lon1)
+
+        a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2) ** 2
+        c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+        return R * c
+
+    # ---------------------------------------------------------
+    # Höhenmeter berechnen (aktuell 0, bis Höhenmodell verfügbar)
+    # ---------------------------------------------------------
+    def calculate_elevation(self, start, end):
+        return 0
+
+    # ---------------------------------------------------------
+    # Shots + SG + Deviation + Clubs zusammenführen
+    # ---------------------------------------------------------
+    def merge_shot_data(self, shots, sg_map, deviation_map, club_map):
+        merged = []
+
+        for s in shots:
+            nr = s.get("number", 0)
+            if nr <= 0:
+                continue  # GPS-Punkte ignorieren
+
+            sid = s.get("_id")
+
+            start = None
+            if "location" in s and "coordinates" in s["location"]:
+                start = s["location"]["coordinates"]
+
+            end = None
+            if sid in deviation_map:
+                end = deviation_map[sid]
+
+            dist = self.calculate_distance(start, end)
+            elev = self.calculate_elevation(start, end)
+
+            club_id = s.get("club")
+            club_name = club_map.get(club_id, club_id)
+
+            merged.append({
+                "number": nr,
+                "id": sid,
+                "club": club_name,
+                "shotType": s.get("shotType", ""),
+                "shotFrom": s.get("shotFrom", ""),
+                "shotTo": s.get("shotTo", ""),
+                "start": start,
+                "end": end,
+                "distance": dist,
+                "elevation": elev,
+                "sg": sg_map.get(sid, None)
+            })
+
+        merged.sort(key=lambda x: x["number"])
+        return merged

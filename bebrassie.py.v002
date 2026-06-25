@@ -1,0 +1,304 @@
+import requests
+import json
+from pathlib import Path
+from datetime import datetime
+
+BASE = "https://app.bebrassie.com/api/v1"
+COOKIE_FILE = Path(__file__).parent / ".bebrassie_cookie"
+
+# Debug-Schalter
+DEBUG = False
+
+
+def log(*args):
+    if DEBUG:
+        print(*args)
+
+
+class BebrassieClient:
+    def __init__(self):
+        if not COOKIE_FILE.exists():
+            raise Exception(f"❌ Cookie-Datei {COOKIE_FILE} nicht gefunden.")
+
+        cookie_value = COOKIE_FILE.read_text().strip()
+
+        self.session = requests.Session()
+        self.session.headers.update({
+            "Cookie": f"beBrassieApp={cookie_value}"
+        })
+
+        test = self.session.get(f"{BASE}/PlayedRound", params={"limit": 1})
+        try:
+            j = test.json()
+        except Exception:
+            raise Exception(f"❌ Cookie ungültig – Server liefert kein JSON:\n{test.text}")
+
+        if not isinstance(j, dict) or "data" not in j:
+            raise Exception(f"❌ Unerwartete API-Antwort beim Cookie-Test:\n{j}")
+
+    # ---------------------------------------------------------
+    # Generische GET-Funktion
+    # ---------------------------------------------------------
+    def api_get(self, path: str, params=None):
+        url = f"{BASE}/{path}"
+        log(f"\n=== API CALL: {url} params={params} ===")
+        r = self.session.get(url, params=params)
+
+        log("Status:", r.status_code)
+        log("Raw response (first 400 chars):", r.text[:400])
+
+        if r.status_code != 200:
+            raise Exception(f"❌ API-Fehler {r.status_code} bei {url}:\n{r.text}")
+
+        try:
+            data = r.json()
+        except Exception:
+            raise Exception(f"❌ API liefert KEIN JSON bei {url}:\n{r.text}")
+
+        if not isinstance(data, dict):
+            data = {"raw": data}
+
+        return data
+
+    # ---------------------------------------------------------
+    # Platzname + Ort
+    # ---------------------------------------------------------
+    def get_course_info(self, course_id: str):
+        if not course_id:
+            return "Unbekannter Platz"
+
+        resp = self.api_get(f"Course/{course_id}")
+        data = resp.get("data")
+        if not isinstance(data, dict):
+            data = {}
+
+        name = data.get("name", "Unbekannt")
+
+        location = data.get("location")
+        if not location:
+            addr = data.get("address", {})
+            if not isinstance(addr, dict):
+                addr = {}
+            city = addr.get("city")
+            country = addr.get("country")
+            if city and country:
+                location = f"{city}, {country}"
+            elif city:
+                location = city
+
+        loc_str = f" – {location}" if location else ""
+        return f"{name}{loc_str} ({course_id})"
+
+    # ---------------------------------------------------------
+    # Gespielter Tee (robust)
+    # ---------------------------------------------------------
+    def get_played_tee_name(self, round_obj):
+        if not isinstance(round_obj, dict):
+            return "Unbekannter Tee"
+
+        candidates = [
+            round_obj.get("courseTee"),
+            round_obj.get("courseTeeId"),
+            round_obj.get("tee"),
+            round_obj.get("teeId"),
+        ]
+
+        sh = round_obj.get("startHole")
+        if isinstance(sh, dict):
+            candidates.append(sh.get("courseTee"))
+
+        # kurze Strings = Tee-Name
+        for cid in candidates:
+            if isinstance(cid, str) and 0 < len(cid) < 20:
+                return cid
+
+        # lange Strings = IDs
+        for cid in candidates:
+            if isinstance(cid, str) and len(cid) >= 20:
+                try:
+                    resp = self.api_get(f"CourseTee/{cid}")
+                    data = resp.get("data")
+                    if isinstance(data, dict):
+                        name = data.get("name")
+                        if name:
+                            return name
+                        return f"Tee {cid}"
+                except Exception as e:
+                    log("Fehler beim Laden von CourseTee:", cid, e)
+
+        return "Unbekannter Tee"
+
+    # ---------------------------------------------------------
+    # Score formatieren
+    # ---------------------------------------------------------
+    def format_score(self, score):
+        if score is None:
+            return "?"
+        if score == 0:
+            return "E"
+        if score > 0:
+            return f"+{score}"
+        return str(score)
+
+    # ---------------------------------------------------------
+    # Datum formatieren
+    # ---------------------------------------------------------
+    def format_date(self, iso_str):
+        if not isinstance(iso_str, str):
+            return str(iso_str)
+        try:
+            dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+            return dt.strftime("%d.%m.%Y %H:%M")
+        except Exception:
+            return iso_str
+
+    # ---------------------------------------------------------
+    # Stableford berechnen
+    # ---------------------------------------------------------
+    def calculate_stableford(self, scorecard):
+        if not isinstance(scorecard, dict):
+            return 0
+
+        holes = scorecard.get("holes", [])
+        if not isinstance(holes, list):
+            return 0
+
+        total = 0
+        for h in holes:
+            if not isinstance(h, dict):
+                continue
+
+            par = h.get("par")
+            strokes = h.get("hcScore") or h.get("numShots")
+
+            if par is None or strokes is None:
+                continue
+
+            try:
+                points = 2 + (par - strokes)
+            except Exception:
+                continue
+
+            if points < 0:
+                points = 0
+
+            total += points
+
+        return total
+
+    # ---------------------------------------------------------
+    # Rundenliste
+    # ---------------------------------------------------------
+    def list_rounds(self, limit=50):
+        resp = self.api_get("PlayedRound", params={
+            "limit": limit,
+            "sort": "-createdAt"
+        })
+
+        rounds_raw = resp.get("data", [])
+        if not isinstance(rounds_raw, list):
+            raise Exception(f"❌ API liefert keine Liste:\n{rounds_raw}")
+
+        rounds = []
+
+        for r in rounds_raw:
+            if not isinstance(r, dict):
+                log("⚠ Runde ist kein Dict, wird übersprungen:", r)
+                continue
+
+            course_id = r.get("course")
+            scorecard_id = r.get("scorecard")
+
+            try:
+                course_info = self.get_course_info(course_id)
+            except Exception as e:
+                log("Fehler bei get_course_info:", e)
+                course_info = "Unbekannter Platz"
+
+            try:
+                tee_name = self.get_played_tee_name(r)
+            except Exception as e:
+                log("Fehler bei get_played_tee_name:", e)
+                tee_name = "Unbekannter Tee"
+
+            score = self.format_score(r.get("totalToPar"))
+
+            scorecard = {}
+            if isinstance(scorecard_id, str) and scorecard_id:
+                try:
+                    sc_resp = self.api_get(f"Scorecard/{scorecard_id}")
+                    sc_data = sc_resp.get("data")
+                    if isinstance(sc_data, dict):
+                        scorecard = sc_data
+                except Exception as e:
+                    log("Fehler beim Laden der Scorecard:", e)
+
+            stableford = self.calculate_stableford(scorecard)
+
+            rounds.append({
+                "id": r.get("_id"),
+                "date": self.format_date(r.get("createdAt")),
+                "course": course_info,
+                "tee": tee_name,
+                "score": score,
+                "stableford": stableford,
+                "note": r.get("note"),
+            })
+
+        return rounds
+
+    # ---------------------------------------------------------
+    # NEU: Runde per ID abrufen (vollständig)
+    # ---------------------------------------------------------
+    def get_round_by_id(self, round_id: str):
+        if not isinstance(round_id, str) or len(round_id) < 10:
+            raise ValueError("Ungültige Round-ID")
+
+        # Runde laden
+        resp = self.api_get(f"PlayedRound/{round_id}")
+        r = resp.get("data")
+        if not isinstance(r, dict):
+            raise Exception(f"❌ Runde nicht gefunden oder ungültig:\n{resp}")
+
+        # Platz
+        course_id = r.get("course")
+        try:
+            course_info = self.get_course_info(course_id)
+        except Exception as e:
+            log("Fehler bei get_course_info:", e)
+            course_info = "Unbekannter Platz"
+
+        # Tee
+        try:
+            tee_name = self.get_played_tee_name(r)
+        except Exception as e:
+            log("Fehler bei get_played_tee_name:", e)
+            tee_name = "Unbekannter Tee"
+
+        # Scorecard
+        scorecard_id = r.get("scorecard")
+        scorecard = {}
+        if isinstance(scorecard_id, str) and scorecard_id:
+            try:
+                sc_resp = self.api_get(f"Scorecard/{scorecard_id}")
+                sc_data = sc_resp.get("data")
+                if isinstance(sc_data, dict):
+                    scorecard = sc_data
+            except Exception as e:
+                log("Fehler beim Laden der Scorecard:", e)
+
+        # Stableford
+        stableford = self.calculate_stableford(scorecard)
+
+        # Ergebnis zurückgeben
+        return {
+            "id": r.get("_id"),
+            "date": self.format_date(r.get("createdAt")),
+            "course": course_info,
+            "tee": tee_name,
+            "score": self.format_score(r.get("totalToPar")),
+            "stableford": stableford,
+            "note": r.get("note"),
+            "raw": r,
+            "scorecard": scorecard,
+        }

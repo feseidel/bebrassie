@@ -1,0 +1,112 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            BEBRASSIE ROUND REPORT                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+[96mHaan Dusseltal 1994  Golf Club[0m
+Runden-ID: 69e3ca8cfc2ffc5910e0a533
+Spieler: Frank E. Seidel
+Saturday, 18.04.2026 – 16:11 bis 18:16 (124 Minuten)
+Wetter: 13.7°C, klar, Wind 0.51 km/h aus N
+Tee: [93mGelb[0m   Par 72   Distanz 5.756 m
+HCI 22.4 (Cap 22.5 soft) – SD 22
+Schritte 17.299 – Distanz 13.84 km – Kalorien 676
+Device: iPhone 15 Pro Max
+Notiz: mit Max
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                  SCORECARD                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+SG Total (MEN18): [31m-3.69[0m
+SG Tee:   [31m-1.61[0m
+SG Long:  [31m-1.57[0m
+SG Short: [31m-0.37[0m
+SG Putt:  [31m-0.13[0m
+
+Schläge: 47   (+-25)
+Brutto: 7   Netto: 7
+FIR: 43%   GIR: 0%   Scrambling: 0%
+
+[1mLoch  Par  HCP   Sc   Br  Net  FIR  GIR   SG Tee  SG Long SG Short  SG Putt  SG Total[0m
+   1    4    7    5    1    1    [31m✗[0m    [31m✗[0m [32m+0.15[0m [32m+0.09[0m [31m-0.08[0m [31m-0.21[0m [31m-0.06[0m
+   2    5    9    6    1    1    [32m✓[0m    [31m✗[0m [32m+0.32[0m [31m-0.28[0m [31m-0.20[0m [31m-0.05[0m [31m-0.21[0m
+   3    3   17    4    1    1    [90m-[0m    [31m✗[0m [31m-0.59[0m [37m+0.00[0m [32m+0.21[0m [31m-0.19[0m [31m-0.57[0m
+   4    4    1    5    1    1    [31m✗[0m    [31m✗[0m [31m-0.26[0m [31m-0.20[0m [32m+0.17[0m [32m+0.66[0m [32m+0.38[0m
+   5    5    5    6    1    1    [32m✓[0m    [31m✗[0m [32m+0.27[0m [31m-0.68[0m [32m+0.26[0m [31m-0.06[0m [31m-0.20[0m
+   6    4   13    6    0    0    [31m✗[0m    [31m✗[0m [31m-0.94[0m [31m-0.10[0m [31m-0.03[0m [31m-0.14[0m [31m-1.22[0m
+   7    4   11    5    1    1    [31m✗[0m    [31m✗[0m [31m-0.25[0m [31m-0.02[0m [31m-0.19[0m [32m+0.33[0m [31m-0.14[0m
+   8    4   15    5    1    1    [32m✓[0m    [31m✗[0m [32m+0.31[0m [31m-0.37[0m [31m-0.10[0m [31m-0.16[0m [31m-0.32[0m
+   9    3    3    5    0    0    [90m-[0m    [31m✗[0m [31m-0.63[0m [37m+0.00[0m [31m-0.42[0m [31m-0.30[0m [31m-1.35[0m
+
+[1mSchlag-für-Schlag Details (Variante 3 + R4)[0m
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              SCHLÄGE – DETAILS                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Loch 1
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | roughout   |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd11bda627b6da7a5e1f, num=0, type=teeShot, from=tee, to=roughout, club=67b601c828064f132f4bcce8, loc=[7.010008300000001, 51.24218059999998], dst=[7.009546, 51.240894]
+ 2 | Annäherung     | Unbekannt                 | roughout   | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd11bda627b6da7a5e2b, num=1, type=shotToGreen, from=roughout, to=rough, club=687a5e33bda627b6da62b377, loc=[7.009546, 51.240894], dst=[7.008293907756056, 51.239948192790365]
+ 3 | Chip           | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd11bda627b6da7a5e48, num=2, type=chip, from=rough, to=green, club=687a5e33bda627b6da62b380, loc=[7.008293907756056, 51.239948192790365], dst=[7.008111137654837, 51.23995754509744]
+ 4 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8dbda627b6da68cbcc, num=3, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.008111137654837, 51.23995754509744], dst=[7.008075243587299, 51.23997051782263]
+ 5 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8ebda627b6da68cd22, num=4, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.008075243587299, 51.23997051782263], dst=[7.00807941837592, 51.239968152537244]
+
+Loch 2
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd5cbda627b6da7a9ffa, num=0, type=teeShot, from=tee, to=fairway, club=677e4ffd1921a07acf05d6bb, loc=[7.0068317, 51.2395224], dst=[7.0080971, 51.2378813]
+ 2 | Transport      | Unbekannt                 | Fairway    | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd5cbda627b6da7aa044, num=1, type=transport, from=fairway, to=fairway, club=687a5e33bda627b6da62b376, loc=[7.0080971, 51.2378813], dst=[7.009204100000001, 51.2370397]
+ 3 | Annäherung     | Unbekannt                 | Fairway    | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd5cbda627b6da7aa051, num=2, type=shotToGreen, from=fairway, to=rough, club=687a5e33bda627b6da62b380, loc=[7.009204100000001, 51.2370397], dst=[7.009672177231508, 51.23591973225703]
+ 4 | Chip           | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd5cbda627b6da7aa080, num=3, type=chip, from=rough, to=green, club=687a5e33bda627b6da62b380, loc=[7.009672177231508, 51.23591973225703], dst=[7.009593500465009, 51.236110724158294]
+ 5 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8ebda627b6da68d41f, num=4, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.009593500465009, 51.236110724158294], dst=[7.009625248528303, 51.23608130343459]
+ 6 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8fbda627b6da68d52c, num=5, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.009625248528303, 51.23608130343459], dst=[7.009634505493305, 51.23607717636611]
+
+Loch 3
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Bunker     |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd89bda627b6da7ac9d7, num=0, type=teeShot, from=tee, to=bunker, club=687a5e33bda627b6da62b37d, loc=[7.009258999999999, 51.23566709999997], dst=[7.007558838490456, 51.23632472211733]
+ 2 | Bunkerschlag   | Unbekannt                 | Bunker     | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3dd89bda627b6da7ac9fa, num=1, type=bunker, from=bunker, to=green, club=699bf541bda627b6da75f339, loc=[7.007558838490456, 51.23632472211733], dst=[7.007750211190297, 51.236408172711634]
+ 3 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8fbda627b6da68d66b, num=2, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.007750211190297, 51.236408172711634], dst=[7.007778618959539, 51.23639191057961]
+ 4 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8fbda627b6da68d78c, num=3, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.007778618959539, 51.23639191057961], dst=[7.007780388934053, 51.236393917817395]
+
+Loch 4
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddadbda627b6da7ae8c3, num=0, type=teeShot, from=tee, to=rough, club=67b601c828064f132f4bcce8, loc=[7.0066631, 51.23575410000004], dst=[7.0068312, 51.23491960000001]
+ 2 | Transport      | Unbekannt                 | Rough      | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddadbda627b6da7ae8ea, num=1, type=transport, from=rough, to=fairway, club=687a5e33bda627b6da62b380, loc=[7.0068312, 51.23491960000001], dst=[7.007408699999999, 51.2340231]
+ 3 | Annäherung     | Unbekannt                 | Fairway    | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddaebda627b6da7ae8f8, num=2, type=shotToGreen, from=fairway, to=rough, club=687a5e33bda627b6da62b376, loc=[7.007408699999999, 51.2340231], dst=[7.006291261104535, 51.23281802827162]
+ 4 | Chip           | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddaebda627b6da7ae906, num=3, type=chip, from=rough, to=green, club=687a5e33bda627b6da62b380, loc=[7.006291261104535, 51.23281802827162], dst=[7.0064486077881245, 51.2326037526403]
+ 5 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8fbda627b6da68d8b7, num=4, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.0064486077881245, 51.2326037526403], dst=[7.006424482362154, 51.232611665181565]
+
+Loch 5
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddd2bda627b6da7b0457, num=0, type=teeShot, from=tee, to=fairway, club=677e4ffd1921a07acf05d6bb, loc=[7.0058294000000005, 51.2330144], dst=[7.006740699999999, 51.23478410000001]
+ 2 | Transport      | Unbekannt                 | Fairway    | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddd2bda627b6da7b047e, num=1, type=transport, from=fairway, to=fairway, club=687a5e33bda627b6da62b37d, loc=[7.006740699999999, 51.23478410000001], dst=[7.006214800000001, 51.235738999999995]
+ 3 | Annäherung     | Unbekannt                 | Fairway    | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddd2bda627b6da7b04f2, num=2, type=shotToGreen, from=fairway, to=fairway, club=687a5e33bda627b6da62b377, loc=[7.006214800000001, 51.235738999999995], dst=[7.005765599999999, 51.236207199999996]
+ 4 | Pitch          | Unbekannt                 | Fairway    | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ddd3bda627b6da7b0551, num=3, type=pitch, from=fairway, to=green, club=699bf541bda627b6da75f332, loc=[7.005765599999999, 51.236207199999996], dst=[7.005185896258288, 51.236736679537785]
+ 5 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca8fbda627b6da68d9c8, num=4, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.005185896258288, 51.236736679537785], dst=[7.005208640189225, 51.236700958983505]
+ 6 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca90bda627b6da68dacd, num=5, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.005208640189225, 51.236700958983505], dst=[7.005213412781918, 51.23669953233369]
+
+Loch 6
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de18bda627b6da7b326f, num=0, type=teeShot, from=tee, to=rough, club=67b601c828064f132f4bcce8, loc=[7.0049264, 51.23626289999996], dst=[7.00464801282838, 51.23469248839294]
+ 2 | Strafschlag    | Unbekannt                 | Rough      | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de18bda627b6da7b3373, num=1, type=penalty, from=rough, to=fairway, club=, loc=[7.00464801282838, 51.23469248839294], dst=[7.0047168, 51.234751000000045]
+ 3 | Annäherung     | Unbekannt                 | Fairway    | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de18bda627b6da7b33d7, num=2, type=shotToGreen, from=fairway, to=rough, club=687a5e33bda627b6da62b37d, loc=[7.0047168, 51.234751000000045], dst=[7.004438131312483, 51.23357014378817]
+ 4 | Chip           | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de18bda627b6da7b33e4, num=3, type=chip, from=rough, to=green, club=687a5e33bda627b6da62b380, loc=[7.004438131312483, 51.23357014378817], dst=[7.004165969548518, 51.23349493707053]
+ 5 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca90bda627b6da68dbd4, num=4, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.004165969548518, 51.23349493707053], dst=[7.004127543086609, 51.233492448210285]
+ 6 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca90bda627b6da68dce8, num=5, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.004127543086609, 51.233492448210285], dst=[7.0041195252314115, 51.23348965481836]
+
+Loch 7
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Bunker     |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de4dbda627b6da7b53cc, num=0, type=teeShot, from=tee, to=bunker, club=677e4ffd1921a07acf05d6bb, loc=[7.0037007, 51.2339887], dst=[7.0041699, 51.235601299999956]
+ 2 | Bunkerschlag   | Unbekannt                 | Bunker     | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de4dbda627b6da7b5520, num=1, type=bunker, from=bunker, to=rough, club=687a5e33bda627b6da62b37d, loc=[7.0041699, 51.235601299999956], dst=[7.0045587, 51.23636189999999]
+ 3 | Pitch          | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de4dbda627b6da7b56af, num=2, type=pitch, from=rough, to=green, club=699bf541bda627b6da75f332, loc=[7.0045587, 51.23636189999999], dst=[7.004465086949313, 51.237040534103784]
+ 4 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca90bda627b6da68ddf4, num=3, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.004465086949313, 51.237040534103784], dst=[7.004461620940358, 51.23692036746914]
+ 5 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca90bda627b6da68defc, num=4, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.004461620940358, 51.23692036746914], dst=[7.0044637984123685, 51.23691997516585]
+
+Loch 8
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de72bda627b6da7b7099, num=0, type=teeShot, from=tee, to=fairway, club=677e4ffd1921a07acf05d6bb, loc=[7.00783, 51.237044200000014], dst=[7.006539, 51.238633600000014]
+ 2 | Annäherung     | Unbekannt                 | Fairway    | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de73bda627b6da7b70c8, num=1, type=shotToGreen, from=fairway, to=rough, club=687a5e33bda627b6da62b380, loc=[7.006539, 51.238633600000014], dst=[7.005698575189725, 51.23950431960944]
+ 3 | Chip           | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de73bda627b6da7b70dd, num=2, type=chip, from=rough, to=green, club=687a5e33bda627b6da62b380, loc=[7.005698575189725, 51.23950431960944], dst=[7.005898740652063, 51.23948982008895]
+ 4 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca91bda627b6da68e00a, num=3, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.005898740652063, 51.23948982008895], dst=[7.005930215717579, 51.23948256777015]
+ 5 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca91bda627b6da68e117, num=4, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.005930215717579, 51.23948256777015], dst=[7.005938762568571, 51.23948364532137]
+
+Loch 9
+ 1 | Abschlag       | Unbekannt                 | Abschlag   | Fairway    |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de92bda627b6da7b821e, num=0, type=teeShot, from=tee, to=fairway, club=687a5e33bda627b6da62b377, loc=[7.0072475, 51.24076389999999], dst=[7.0080236000000005, 51.241368300000005]
+ 2 | Annäherung     | Unbekannt                 | Fairway    | Rough      |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de92bda627b6da7b822b, num=1, type=shotToGreen, from=fairway, to=rough, club=699bf541bda627b6da75f32e, loc=[7.0080236000000005, 51.241368300000005], dst=[7.008842167912675, 51.242140044329574]
+ 3 | Chip           | Unbekannt                 | Rough      | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3de92bda627b6da7b823a, num=2, type=chip, from=rough, to=green, club=687a5e33bda627b6da62b380, loc=[7.008842167912675, 51.242140044329574], dst=[7.008723003976763, 51.241980524095084]
+ 4 | Putt           | Unbekannt                 | Grün       | Grün       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca91bda627b6da68e218, num=3, type=putt, from=green, to=green, club=66b47e56f700c204fa71a531, loc=[7.008723003976763, 51.241980524095084], dst=[7.008739203612266, 51.24199315797543]
+ 5 | Putt           | Unbekannt                 | Grün       | Loch       |     0.0 m |    0.0 m |      - |       - | [37m+0.00[0m | ID=69e3ca91bda627b6da68e337, num=4, type=putt, from=green, to=hole, club=66b47e56f700c204fa71a531, loc=[7.008739203612266, 51.24199315797543], dst=[7.008741827361317, 51.24199487094532]
+

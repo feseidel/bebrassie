@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import json
+import pathlib
+from typing import Dict, Any, List
+
+import requests
+
+BASE_URL = "https://app.bebrassie.com/api/v1"
+COOKIE_FILE = ".bebrassie_cookie"
+
+
+def load_cookie() -> requests.cookies.RequestsCookieJar:
+    path = pathlib.Path(COOKIE_FILE)
+    if not path.exists():
+        raise FileNotFoundError(f"Cookie-Datei fehlt: {COOKIE_FILE}")
+
+    value = path.read_text(encoding="utf-8").strip()
+    jar = requests.cookies.RequestsCookieJar()
+    jar.set("beBrassieApp", value, domain="app.bebrassie.com", path="/")
+    return jar
+
+
+def _api_get(path: str, cookies: requests.cookies.RequestsCookieJar) -> Any:
+    url = f"{BASE_URL}/{path.lstrip('/')}"
+    resp = requests.get(url, cookies=cookies, timeout=20)
+    resp.raise_for_status()
+    data = resp.json()
+    return data.get("data", data)
+
+
+def _api_post_json(path: str, body: dict, cookies: requests.cookies.RequestsCookieJar) -> Any:
+    url = f"{BASE_URL}/{path.lstrip('/')}"
+    resp = requests.post(url, json=body, cookies=cookies, timeout=20)
+    resp.raise_for_status()
+    data = resp.json()
+    return data.get("data", data)
+
+
+def fetch_round(played_round_id: str) -> Dict[str, Any]:
+    cookies = load_cookie()
+
+    # PlayedRound
+    played_round = _api_get(f"PlayedRound/{played_round_id}", cookies)
+
+    course_id = played_round["course"]
+    tee_id = played_round["courseTee"]
+    club_ids: List[str] = played_round.get("clubs", [])
+
+    # CourseTee
+    q_tee = json.dumps({"course": course_id, "_id": tee_id})
+    course_tee_list = _api_get(f"CourseTee?query={q_tee}", cookies)
+    course_tee = course_tee_list[0]
+
+    # CourseHole
+    q_holes = json.dumps({"course": course_id, "courseTee": tee_id})
+    course_holes = _api_get(
+        f"CourseHole?query={q_holes}&sort=holeNumber", cookies
+    )
+    holes_by_id = {h["_id"]: h for h in course_holes}
+
+    # Shots der Runde
+    q_shots = json.dumps({"playedRound": played_round_id})
+    raw_shots: List[Dict[str, Any]] = _api_get(
+        f"Shot?limit=999&query={q_shots}", cookies
+    )
+
+    # Filter: nur echte Schläge
+    shots: List[Dict[str, Any]] = []
+    for s in raw_shots:
+        if not s.get("shotType"):
+            continue
+        shots.append(s)
+
+    # Shots pro Loch gruppieren
+    shots_by_hole: Dict[str, List[Dict[str, Any]]] = {}
+    for s in shots:
+        ch_obj = s.get("courseHole")
+        if isinstance(ch_obj, dict):
+            ch_id = ch_obj.get("_id")
+        else:
+            ch_id = ch_obj
+        if not ch_id:
+            continue
+        shots_by_hole.setdefault(ch_id, []).append(s)
+
+    # SG-Map über calc-temp-strokes-gained
+    sg_map: Dict[str, float] = {}
+
+    for ch_id, loch_shots in shots_by_hole.items():
+        hole_obj = holes_by_id.get(ch_id)
+        if not hole_obj:
+            continue
+
+        body = {
+            "courseHole": {
+                "_id": hole_obj["_id"],
+                "parMen": hole_obj.get("parMen"),
+                "parWomen": hole_obj.get("parWomen"),
+            },
+            "shots": [
+                {
+                    "_id": str(s["_id"]),
+                    "courseHole": ch_id,
+                    "number": s.get("number"),
+                    "remainingDistance": s.get("remainingDistance"),
+                    "shotFrom": s.get("shotFrom"),
+                    "shotType": s.get("shotType"),
+                }
+                for s in loch_shots
+            ]
+        }
+
+        try:
+            sg_data = _api_post_json("shot/calc-temp-strokes-gained", body, cookies)
+            sg_local = sg_data.get("strokesGained", {})
+            sg_map.update(sg_local)
+        except requests.HTTPError:
+            continue
+
+    # Clubs laden
+    clubs: List[Dict[str, Any]] = []
+    if club_ids:
+        q_clubs = json.dumps({"_id": {"$in": club_ids}})
+        try:
+            clubs = _api_get(f"club?query={q_clubs}", cookies)
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                clubs = []
+            else:
+                raise
+
+    return {
+        "played_round": played_round,
+        "course_tee": course_tee,
+        "course_holes": course_holes,
+        "shots": shots,
+        "sg_map": sg_map,
+        "clubs": clubs,
+    }
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <playedRoundId>")
+        raise SystemExit(1)
+    data = fetch_round(sys.argv[1])
+    print(json.dumps(data, indent=2, ensure_ascii=False))
+

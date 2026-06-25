@@ -1,0 +1,574 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import sys
+import os
+import locale
+import requests
+from datetime import datetime
+from math import radians, sin, cos, sqrt, atan2
+from typing import Dict, Any, List, Tuple
+
+from fetch_round import fetch_round
+
+
+# ------------------------------------------------------------
+# Terminal-Farbunterstützung
+# ------------------------------------------------------------
+
+def detect_color_mode() -> str:
+    """Erkennt automatisch TrueColor, 256 Farben oder keine Farben."""
+    if not sys.stdout.isatty():
+        return "none"
+
+    colorterm = os.environ.get("COLORTERM", "").lower()
+    term = os.environ.get("TERM", "").lower()
+
+    if "truecolor" in colorterm or "24bit" in colorterm:
+        return "truecolor"
+
+    if "256color" in term:
+        return "256"
+
+    if "xterm" in term:
+        return "256"
+
+    return "none"
+
+
+COLOR_MODE = detect_color_mode()
+
+
+def rgb(r, g, b):
+    if COLOR_MODE == "truecolor":
+        return f"\033[38;2;{r};{g};{b}m"
+    if COLOR_MODE == "256":
+        return f"\033[38;5;82m"
+    return ""
+
+
+RESET = "\033[0m" if COLOR_MODE != "none" else ""
+BOLD = "\033[1m" if COLOR_MODE != "none" else ""
+
+FG_GREEN = rgb(0, 200, 0)
+FG_RED = rgb(200, 0, 0)
+FG_GRAY = rgb(150, 150, 150)
+
+
+def colorize(value: float) -> str:
+    if COLOR_MODE == "none":
+        return f"{value:+.2f}"
+    if value > 0:
+        return f"{FG_GREEN}{value:+.2f}{RESET}"
+    if value < 0:
+        return f"{FG_RED}{value:+.2f}{RESET}"
+    return f"{FG_GRAY}{value:+.2f}{RESET}"
+
+
+def color_bool(val: str) -> str:
+    if COLOR_MODE == "none":
+        return val
+    if val == "✓":
+        return f"{FG_GREEN}✓{RESET}"
+    if val == "✗":
+        return f"{FG_RED}✗{RESET}"
+    return f"{FG_GRAY}-{RESET}"
+
+
+# ------------------------------------------------------------
+# Übersetzungen
+# ------------------------------------------------------------
+
+TEE_MAP = {
+    "Yellow": "Gelb",
+    "White": "Weiß",
+    "Blue": "Blau",
+    "Red": "Rot",
+    "Black": "Schwarz",
+}
+
+SHOT_TYPE_MAP = {
+    "teeShot": "Abschlag",
+    "shotToGreen": "Annäherung",
+    "chip": "Chip",
+    "pitch": "Pitch",
+    "bunker": "Bunkerschlag",
+    "putt": "Putt",
+    "transport": "Transport",
+    "penalty": "Strafschlag",
+}
+
+FROM_TO_MAP = {
+    "tee": "Abschlag",
+    "fairway": "Fairway",
+    "rough": "Rough",
+    "bunker": "Bunker",
+    "green": "Grün",
+    "hole": "Loch",
+}
+
+WEATHER_MAIN_MAP = {
+    "Drizzle": "Nieselregen",
+    "Rain": "Regen",
+    "Clear": "klar",
+    "Clouds": "bewölkt",
+    "Mist": "Dunst",
+    "Fog": "Nebel",
+    "Snow": "Schnee",
+    "Thunderstorm": "Gewitter",
+}
+
+WEATHER_DESC_MAP = {
+    "light intensity drizzle rain": "leichter Nieselregen",
+    "moderate rain": "mäßiger Regen",
+    "heavy intensity rain": "starker Regen",
+    "few clouds": "leicht bewölkt",
+    "scattered clouds": "aufgelockerte Bewölkung",
+    "broken clouds": "stark bewölkt",
+    "overcast clouds": "bedeckt",
+}
+
+
+def translate_tee(name: str) -> str:
+    return TEE_MAP.get(name, name)
+
+
+def translate_shot_type(st: str) -> str:
+    return SHOT_TYPE_MAP.get(st, st)
+
+
+def translate_from_to(val: str) -> str:
+    return FROM_TO_MAP.get(val, val)
+
+
+def translate_weather(main: str, desc: str) -> Tuple[str, str]:
+    return WEATHER_MAIN_MAP.get(main, main), WEATHER_DESC_MAP.get(desc, desc)
+
+
+# ------------------------------------------------------------
+# Geometrie
+# ------------------------------------------------------------
+
+def haversine(p1: Tuple[float, float], p2: Tuple[float, float]) -> float:
+    lat1, lon1 = p1[1], p1[0]
+    lat2, lon2 = p2[1], p2[0]
+
+    R = 6371000
+    dlat = radians(lat2 - lat1)
+    dlon = radians(lat2 - lon1)
+
+    a = sin(dlat/2)**2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(dlon/2)**2
+    c = 2 * atan2(sqrt(a), sqrt(1-a))
+    return R * c
+
+
+def wind_direction(deg: float) -> str:
+    dirs = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
+    ix = int((deg + 22.5) // 45) % 8
+    return dirs[ix]
+
+
+# ------------------------------------------------------------
+# Clubs
+# ------------------------------------------------------------
+
+def build_club_map(clubs: List[Dict[str, Any]]) -> Dict[str, str]:
+    m = {}
+    for c in clubs:
+        cid = c.get("_id")
+        if not cid:
+            continue
+        shortcut = c.get("clubShortcut", "")
+        name = c.get("clubName", "")
+        label = f"{shortcut} – {name}".strip(" –")
+        m[cid] = label or "Unbekannt"
+    return m
+
+
+# ------------------------------------------------------------
+# Rendering
+# ------------------------------------------------------------
+
+def render_round(data: Dict[str, Any], cookies: Dict[str, str]) -> None:
+    played = data["played_round"]
+    tee = data["course_tee"]
+    holes = data["course_holes"]
+    shots = data["shots"]
+    sg_map = data["sg_map"]
+    clubs = data["clubs"]
+
+    # Platzdaten
+    course_name = data.get("course_name", "Unbekannter Platz")
+    course_address = data.get("course_address", "")
+
+    # Tee
+    tee_name = translate_tee(tee.get("name", "Unbekannt"))
+
+    # Club-Map
+    club_map = build_club_map(clubs)
+
+    # Hole-Maps
+    holes_by_no = {h["holeNumber"]: h for h in holes}
+    holes_by_id = {h["_id"]: h for h in holes}
+
+    # Shots pro Loch
+    shots_by_hole: Dict[int, List[Dict[str, Any]]] = {}
+    for s in shots:
+        ch = s.get("courseHole")
+        ch_id = ch["_id"] if isinstance(ch, dict) else ch
+        if ch_id in holes_by_id:
+            hn = holes_by_id[ch_id]["holeNumber"]
+            shots_by_hole.setdefault(hn, []).append(s)
+
+    # ------------------------------------------------------------
+    # Kopfbereich
+    # ------------------------------------------------------------
+
+    print()
+    print(f"{BOLD}{course_name}{RESET}")
+    if course_address:
+        print(course_address)
+
+    # Datum deutsch
+    try:
+        locale.setlocale(locale.LC_TIME, "de_DE.UTF-8")
+    except:
+        pass
+
+    start = played.get("startedAt", "")
+    if start:
+        dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+        date_str = dt.strftime("%A, %d.%m.%Y")
+        time_str = dt.strftime("%H:%M")
+        print(f"{date_str} – Start {time_str}")
+
+    # Wetter
+    w = played.get("weather")
+    if w:
+        main_de, desc_de = translate_weather(
+            w.get("openweatherText", ""),
+            w.get("openweatherDescription", "")
+        )
+        wind_kmh = w.get("windSpeed", 0.0) * 3.6
+        wd = wind_direction(w.get("windDeg", 0.0))
+        print(
+            f"Wetter: {w.get('temperature', 0.0):.1f}°C, {main_de} ({desc_de}), "
+            f"Wind {wind_kmh:.1f} km/h aus {wd}"
+        )
+
+    # Tee
+    print(
+        f"Tee: {tee_name}   "
+        f"Par {tee.get('totalPar', 0)}   Distanz {tee.get('distanceToGreen', 0)} m"
+    )
+
+    # HCI / SD
+    print(
+        f"HCI {played.get('hci')} (Cap {played.get('hciCap', {}).get('value')}) – "
+        f"SD {played.get('sd')}"
+    )
+
+    # Schritte / Distanz / Kalorien
+    print(
+        f"Schritte {played.get('walkedSteps')} – "
+        f"Distanz {played.get('walkedDistance', 0)/1000:.2f} km – "
+        f"Kalorien {played.get('burnedCalories')}"
+    )
+
+    # Device / Note
+    print(f"Device: {played.get('userAgent')} – Notiz: {played.get('note')}")
+    print()
+
+    # ------------------------------------------------------------
+    # SG‑Summen, FIR/GIR/Scrambling, Stableford
+    # ------------------------------------------------------------
+
+    total_shots = played.get("totalShots", 0)
+
+    # Scorecard kann Dict oder ID sein
+    scorecard_raw = played.get("scorecard")
+    stableford = "–"
+
+    if isinstance(scorecard_raw, dict):
+        stableford = scorecard_raw.get("stableford", "–")
+    elif isinstance(scorecard_raw, str):
+        sc_url = f"https://app.bebrassie.com/api/v1/Scorecard/{scorecard_raw}"
+        resp_sc = requests.get(sc_url, cookies=cookies)
+        if resp_sc.ok:
+            sc_data = resp_sc.json().get("data", {})
+            stableford = sc_data.get("stableford", "–")
+
+    sg_total_round = played.get("strokesGained", {}).get("MEN18", 0.0)
+
+    sg_tee_sum = 0.0
+    sg_app_sum = 0.0
+    sg_putt_sum = 0.0
+
+    fir_hits = 0
+    fir_possible = 0
+    gir_hits = 0
+    scrambling_made = 0
+    scrambling_chances = 0
+
+    total_holes = played.get("totalHoles", 18)
+
+    for hn in range(1, total_holes + 1):
+        loch_shots = sorted(
+            shots_by_hole.get(hn, []),
+            key=lambda x: x.get("number", 0)
+        )
+        if not loch_shots:
+            continue
+
+        hole = holes_by_no.get(hn)
+        par = hole.get("parMen") or hole.get("parWomen")
+
+        # SG summieren
+        for s in loch_shots:
+            sg = float(sg_map.get(str(s["_id"]), 0.0))
+            st = s.get("shotType")
+            if st == "teeShot":
+                sg_tee_sum += sg
+            elif st == "putt":
+                sg_putt_sum += sg
+            else:
+                sg_app_sum += sg
+
+        # FIR
+        if par != 3:
+            fir_possible += 1
+            first = loch_shots[0]
+            if first.get("shotTo") == "fairway":
+                fir_hits += 1
+
+        # GIR (korrekt mit 0‑basierter Schlagnummer)
+        gir = False
+        gir_shot_number = par - 3
+        for s in loch_shots:
+            if (
+                s.get("shotTo") == "green"
+                and s.get("number") == gir_shot_number
+            ):
+                gir = True
+                break
+        if gir:
+            gir_hits += 1
+
+        # Scrambling
+        if not gir:
+            scrambling_chances += 1
+            score = len(loch_shots)
+            if score <= par:
+                scrambling_made += 1
+
+    fir_pct = (fir_hits / fir_possible * 100) if fir_possible else 0
+    gir_pct = (gir_hits / total_holes * 100) if total_holes else 0
+    scrambling_pct = (scrambling_made / scrambling_chances * 100) if scrambling_chances else 0
+
+    print(f"SG Total (MEN18): {colorize(sg_total_round)}")
+    print(f"SG Tee:  {colorize(sg_tee_sum)}")
+    print(f"SG App:  {colorize(sg_app_sum)}")
+    print(f"SG Putt: {colorize(sg_putt_sum)}")
+    print()
+    print(f"Schläge: {total_shots}")
+    print(f"Stableford: {stableford}")
+    print(f"FIR Runde: {fir_pct:.0f}%")
+    print(f"GIR Runde: {gir_pct:.0f}%")
+    print(f"Scrambling: {scrambling_pct:.0f}%")
+    print()
+
+    # ------------------------------------------------------------
+    # Scorecard
+    # ------------------------------------------------------------
+
+    print(
+        f"{BOLD}"
+        f"{'Loch':>4} {'Par':>4} {'HCP':>4} {'Sc':>4} {'Pt':>4} "
+        f"{'FIR':>4} {'GIR':>4} "
+        f"{'SG Tee':>8} {'SG App':>8} {'SG Putt':>8} {'SG Total':>9}"
+        f"{RESET}"
+    )
+
+    for hn in range(1, total_holes + 1):
+        hole = holes_by_no.get(hn)
+        if not hole:
+            continue
+
+        par = hole.get("parMen") or hole.get("parWomen")
+        hcp = hole.get("handicapMan") or hole.get("handicapWoman")
+
+        loch_shots = sorted(
+            shots_by_hole.get(hn, []),
+            key=lambda x: x.get("number", 0)
+        )
+        score = len(loch_shots)
+        putts = sum(1 for s in loch_shots if s.get("shotFrom") == "green")
+
+        # FIR
+        if par == 3:
+            fir = "-"
+        else:
+            first = loch_shots[0] if loch_shots else None
+            fir = "✓" if first and first.get("shotTo") == "fairway" else "✗"
+
+        # GIR (gleiche Logik wie oben)
+        gir = "✗"
+        gir_shot_number = par - 3
+        for s in loch_shots:
+            if (
+                s.get("shotTo") == "green"
+                and s.get("number") == gir_shot_number
+            ):
+                gir = "✓"
+                break
+
+        # SG Kategorien
+        sg_tee = 0.0
+        sg_app = 0.0
+        sg_putt = 0.0
+        sg_total = 0.0
+
+        for s in loch_shots:
+            sg = float(sg_map.get(str(s["_id"]), 0.0))
+            sg_total += sg
+
+            st = s.get("shotType")
+            if st == "teeShot":
+                sg_tee += sg
+            elif st == "putt":
+                sg_putt += sg
+            else:
+                sg_app += sg
+
+        print(
+            f"{hn:>4} {par:>4} {hcp:>4} {score:>4} {putts:>4} "
+            f"{color_bool(fir):>4} {color_bool(gir):>4} "
+            f"{colorize(sg_tee):>8} {colorize(sg_app):>8} "
+            f"{colorize(sg_putt):>8} {colorize(sg_total):>9}"
+        )
+
+    print()
+    print(f"{BOLD}Schlag-für-Schlag Details (Variante 3 + R4){RESET}")
+    print("-" * 200)
+
+    # ------------------------------------------------------------
+    # Schlagdetails
+    # ------------------------------------------------------------
+
+    for hn in range(1, total_holes + 1):
+        loch_shots = sorted(
+            shots_by_hole.get(hn, []),
+            key=lambda x: x.get("number", 0)
+        )
+        if not loch_shots:
+            continue
+
+        print(f"{BOLD}Loch {hn}{RESET}")
+
+        # Pin-Position
+        pin = played.get("pinPositions", {}).get(str(hn - 1), {})
+        pin_coords = pin.get("coordinates") if pin else None
+
+        for idx, s in enumerate(loch_shots, start=1):
+            sg = float(sg_map.get(str(s["_id"]), 0.0))
+            stype = translate_shot_type(s.get("shotType", "Unbekannt"))
+
+            # Club
+            club_obj = s.get("club")
+            if isinstance(club_obj, str):
+                club_id = club_obj
+            elif isinstance(club_obj, dict):
+                club_id = club_obj.get("_id")
+            else:
+                club_id = None
+            club_label = club_map.get(club_id, "Unbekannt")
+
+            # Von/Nach
+            sf = translate_from_to(s.get("shotFrom", ""))
+            st = translate_from_to(s.get("shotTo", ""))
+
+            # Schlaglänge
+            loc = s.get("location", {}).get("coordinates")
+            dst = s.get("destination", {}).get("coordinates")
+            if loc and dst:
+                dist = haversine((loc[0], loc[1]), (dst[0], dst[1]))
+            else:
+                dist = 0.0
+
+            # Distanz zum Pin
+            if pin_coords and dst:
+                pin_dist = haversine(
+                    (dst[0], dst[1]),
+                    (pin_coords[0], pin_coords[1])
+                )
+            else:
+                pin_dist = None
+
+            # Höhenunterschied
+            z1 = s.get("location", {}).get("z")
+            z2 = s.get("destination", {}).get("z")
+            if z1 is not None and z2 is not None:
+                dh = z2 - z1
+            else:
+                dh = None
+
+            # Rohdaten R4
+            raw = (
+                f"ID={s.get('_id')}, "
+                f"num={s.get('number')}, "
+                f"type={s.get('shotType')}, "
+                f"from={s.get('shotFrom')}, "
+                f"to={s.get('shotTo')}, "
+                f"club={club_id}, "
+                f"loc={loc}, "
+                f"dst={dst}"
+            )
+
+            pin_str = f"{pin_dist:7.1f} m" if pin_dist is not None else "   –    "
+            dh_str = f"{dh:+5.1f} m" if dh is not None else "   –   "
+
+            print(
+                f"{idx:>2} | "
+                f"{stype:<14} | "
+                f"{club_label:<20} | "
+                f"{sf:<10} | "
+                f"{st:<10} | "
+                f"{dist:7.1f} m | "
+                f"{pin_str} | "
+                f"{dh_str} | "
+                f"{colorize(sg):>6} | "
+                f"{raw}"
+            )
+
+        print()
+
+
+# ------------------------------------------------------------
+# Main
+# ------------------------------------------------------------
+
+def main():
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <playedRoundId>")
+        raise SystemExit(1)
+
+    played_round_id = sys.argv[1]
+    data = fetch_round(played_round_id)
+
+    cookies = {"beBrassieApp": open(".bebrassie_cookie").read().strip()}
+
+    # Course-Daten laden
+    course_id = data["played_round"]["course"]
+    url = f"https://app.bebrassie.com/api/v1/Course/{course_id}"
+    resp = requests.get(url, cookies=cookies)
+    if resp.ok:
+        c = resp.json().get("data", {})
+        data["course_name"] = c.get("name", "")
+        data["course_address"] = c.get("address", "")
+
+    render_round(data, cookies)
+
+
+if __name__ == "__main__":
+    main()
+

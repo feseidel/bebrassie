@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+Datei: renderer/sg_detail.py
+Version: 3.1.7-split
+Signatur: BEBRASSIE-SG-DETAIL
+"""
+
+from typing import Dict, Any, List
+
+
+def render_sg_detailblock(shots_by_hole: Dict[int, List[Dict[str, Any]]]) -> None:
+    """
+    Erzeugt den SG-Detailblock (VOM TEE, LONG GAME, SHORT GAME, PUTTING)
+    """
+
+    print("╔" + "═" * 78 + "╗")
+    print("║{:^78}║".format("SG – DETAILANALYSE"))
+    print("╚" + "═" * 78 + "╝")
+    print()
+
+    sg_data = {}
+
+    # ------------------------------------------------------------
+    # SG-Daten sammeln
+    # ------------------------------------------------------------
+    for hn, shots in shots_by_hole.items():
+        for shot in shots:
+            sg = shot.get("strokesGained", {}).get("MEN18", 0.0)
+
+            st = shot.get("shotType", "").lower()
+            lie = shot.get("shotFrom", "").lower()
+            dist = shot.get("remainingDistance", 0.0)
+            to = shot.get("shotTo", "").lower()
+            xdev = shot.get("deviation", {}).get("xDeviation", 0.0)
+
+            # ------------------------------------------------------------
+            # Hauptkategorie
+            # ------------------------------------------------------------
+            if st == "putt":
+                main = "putt"
+            elif st == "teeshot":
+                main = "tee"
+            elif dist <= 46:
+                main = "short"
+            else:
+                main = "long"
+
+            # ------------------------------------------------------------
+            # Unterkategorie
+            # ------------------------------------------------------------
+            if main == "putt":
+                if dist > 9.14: sub = "XXL >9,14"
+                elif dist > 4.57: sub = "XL 4,57-9,14"
+                elif dist > 2.44: sub = "L 2,44-4,57"
+                elif dist > 1.52: sub = "M 1,52-2,44"
+                elif dist > 0.61: sub = "S 0,61-1,52"
+                else: sub = "XS 0-0,61"
+
+            elif main == "short":
+                if dist > 37: sub = "37-46"
+                elif dist > 27: sub = "27-37"
+                elif dist > 18: sub = "18-27"
+                elif dist > 9:  sub = "9-18"
+                else: sub = "0-9"
+
+            elif main == "tee":
+                # Links / Rechts / Mitte über xDeviation
+                if xdev < -5:
+                    side = "links"
+                elif xdev > 5:
+                    side = "rechts"
+                else:
+                    side = "mitte"
+
+                if to == "fairway":
+                    if side == "links":
+                        sub = "Fairway links"
+                    elif side == "rechts":
+                        sub = "Fairway rechts"
+                    else:
+                        sub = "Fairway"
+
+                elif to == "rough":
+                    if side == "links":
+                        sub = "Rough links"
+                    elif side == "rechts":
+                        sub = "Rough rechts"
+                    else:
+                        sub = "Rough"
+
+                elif to == "bunker":
+                    if side == "links":
+                        sub = "Bunker links"
+                    elif side == "rechts":
+                        sub = "Bunker rechts"
+                    else:
+                        sub = "Bunker"
+
+                elif to == "roughout":
+                    if side == "links":
+                        sub = "Lost links"
+                    elif side == "rechts":
+                        sub = "Lost rechts"
+                    else:
+                        sub = "Lost"
+
+                else:
+                    sub = "Other"
+
+            else:  # long game
+                if dist > 229: sub = "229+"
+                elif dist > 192: sub = "192-229"
+                elif dist > 155: sub = "155-192"
+                elif dist > 119: sub = "119-155"
+                elif dist > 82:  sub = "82-119"
+                else: sub = "46-82"
+
+            sg_data.setdefault(main, {})
+            sg_data[main].setdefault(sub, {"count": 0, "sum": 0.0})
+            sg_data[main][sub]["count"] += 1
+            sg_data[main][sub]["sum"] += sg
+
+    # ------------------------------------------------------------
+    # Sortierreihenfolgen
+    # ------------------------------------------------------------
+    order = [
+        (
+            "tee",
+            "VOM TEE",
+            [
+                "Fairway links", "Fairway", "Fairway rechts",
+                "Rough links", "Rough", "Rough rechts",
+                "Bunker links", "Bunker", "Bunker rechts",
+                "Lost links", "Lost", "Lost rechts",
+                "Other",
+            ],
+        ),
+        ("long",  "LONG GAME",  ["229+", "192-229", "155-192", "119-155", "82-119", "46-82"]),
+        ("short", "SHORT GAME", ["37-46", "27-37", "18-27", "9-18", "0-9"]),
+        ("putt",  "PUTTING",    ["XXL >9,14", "XL 4,57-9,14", "L 2,44-4,57", "M 1,52-2,44", "S 0,61-1,52", "XS 0-0,61"]),
+    ]
+
+    print(f"{'Kategorie':27} | {'Anz':>4} | {'SG Summe':>9} | {'SG/Schlag':>9}")
+    print("-" * 78)
+
+    # ------------------------------------------------------------
+    # Ausgabe
+    # ------------------------------------------------------------
+    for key, title, suborder in order:
+        if key not in sg_data:
+            continue
+
+        total_count = sum(v["count"] for v in sg_data[key].values())
+        total_sum = sum(v["sum"] for v in sg_data[key].values())
+        total_avg = total_sum / total_count if total_count else 0.0
+
+        print(
+            f"{title:<27} | "
+            f"{total_count:4d} | "
+            f"{total_sum:+9.2f} | "
+            f"{total_avg:+9.2f}"
+        )
+
+        for subcat in suborder:
+            if subcat not in sg_data[key]:
+                continue
+
+            stats = sg_data[key][subcat]
+            c = stats["count"]
+            s = stats["sum"]
+            a = s / c if c else 0.0
+
+            print(
+                f"  {subcat:<25} | "
+                f"{c:4d} | "
+                f"{s:+9.2f} | "
+                f"{a:+9.2f}"
+            )
+
+    print()
+
+
+# EOF — renderer/sg_detail.py — BEBRASSIE-SG-DETAIL
+

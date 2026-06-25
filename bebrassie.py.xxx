@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+Datei: bebrassie.py
+Version: 1.7.0
+Signatur: BEBRASSIE-FINAL-FRANK
+"""
+
+from typing import Dict, Any, List
+from fetch_round import fetch_round
+from logic.sg import compute_sg_per_hole, compute_sg_sums
+from logic.stats import compute_stats
+from logic.stableford import compute_stableford
+
+# WICHTIG: Dein funktionierender alter Header!
+from renderer.header import render_header
+
+# WICHTIG: Deine funktionierende neue Scorecard!
+from renderer.scorecard import render_scorecard
+
+
+# ------------------------------------------------------------
+# Hole-Mappings
+# ------------------------------------------------------------
+
+def build_hole_maps(course_holes: List[Dict[str, Any]]):
+    holes_by_no = {}
+    hole_id_to_no = {}
+
+    for h in course_holes:
+        hid = str(h.get("_id"))
+        hn = h.get("holeNumber")
+        if hid and hn is not None:
+            hole_id_to_no[hid] = int(hn)
+            holes_by_no[int(hn)] = h
+
+    return holes_by_no, hole_id_to_no
+
+
+# ------------------------------------------------------------
+# Shots nach Loch gruppieren
+# ------------------------------------------------------------
+
+def group_shots_by_hole(shots: List[Dict[str, Any]], hole_id_to_no: Dict[str, int]):
+    shots_by_hole = {}
+
+    for s in shots:
+        ch = str(s.get("courseHole"))
+        hn = hole_id_to_no.get(ch)
+        if hn is None:
+            continue
+        shots_by_hole.setdefault(hn, []).append(s)
+
+    return shots_by_hole
+
+
+# ------------------------------------------------------------
+# Hauptprogramm
+# ------------------------------------------------------------
+
+def main(round_id: str):
+    data = fetch_round(round_id)
+
+    shots = data.get("shots", [])
+    course_holes = data.get("course_holes", [])
+
+    holes_by_no, hole_id_to_no = build_hole_maps(course_holes)
+    shots_by_hole = group_shots_by_hole(shots, hole_id_to_no)
+
+    sg_per_hole = compute_sg_per_hole(data)
+    sg_sums = compute_sg_sums(data)
+    sg_total = sg_sums["total"]
+
+    stats = compute_stats(data)
+    stableford = compute_stableford(data, shots_by_hole, course_holes)
+
+    # FIR/GIR pro Loch
+    fir_per_hole = {}
+    gir_per_hole = {}
+
+    for hn, hole_shots in shots_by_hole.items():
+        hole_shots_sorted = sorted(hole_shots, key=lambda s: s.get("number", 0))
+        first = hole_shots_sorted[0]
+
+        par = (
+            holes_by_no[hn].get("parMen")
+            or holes_by_no[hn].get("parWomen")
+            or holes_by_no[hn].get("par")
+            or holes_by_no[hn].get("parValue")
+            or 4
+        )
+
+        # FIR
+        if par >= 4:
+            fir_per_hole[hn] = (
+                first.get("shotFrom", "").lower() == "tee"
+                and first.get("shotTo", "").lower() == "fairway"
+            )
+        else:
+            fir_per_hole[hn] = "-"
+
+        # GIR
+        non_putts = [
+            s for s in hole_shots_sorted
+            if s.get("shotFrom", "").lower() != "green"
+        ]
+        last_approach = non_putts[-1] if non_putts else None
+
+        gir_hit = False
+        if last_approach:
+            if last_approach.get("shotTo", "").lower() == "green":
+                score = len(hole_shots_sorted)
+                if score <= par - 2:
+                    gir_hit = True
+
+        gir_per_hole[hn] = gir_hit
+
+    # --------------------------------------------------------
+    # AUSGABE
+    # --------------------------------------------------------
+
+    # 1) DEIN ORIGINALER HEADER (funktioniert perfekt)
+    render_header(data)
+
+    # 2) DEINE NEUE SCORECARD (funktioniert jetzt auch perfekt)
+    render_scorecard(
+        played_round=data["played_round"],
+        holes_by_no=holes_by_no,
+        shots_by_hole=shots_by_hole,
+        sg_per_hole=sg_per_hole,
+        fir_per_hole=fir_per_hole,
+        gir_per_hole=gir_per_hole,
+        stableford=stableford,
+        sg_sums=sg_sums,
+        sg_total_round_men18=sg_total,
+        fir_hits=stats["fir_hits"],
+        fir_possible=stats["fir_possible"],
+        gir_hits=stats["gir_hits"],
+        total_holes=len(holes_by_no),
+        scrambling_made=stats["scrambling_success"],
+        scrambling_chances=stats["scrambling_chances"],
+    )
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) < 2:
+        print("Usage: bebrassie.py <round_id>")
+        sys.exit(1)
+    main(sys.argv[1])
+
+# EOF — BEBRASSIE-FINAL-FRANK
+

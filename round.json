@@ -1,0 +1,296 @@
+{
+  "success": true,
+  "data": {
+    "_id": "69dd3986653eceeceb5f7190",
+    "roundRating": 0,
+    "scoreOnly": false,
+    "signedRound": true,
+    "signedRoundOnce": true,
+    "course": "676a271ff5d32528a6c008b9",
+    "user": "5c5439a24c2db044dc0c51ef",
+    "courseTee": "676a2724f5d32528a6c00e88",
+    "pinPositions": {
+      "0": {
+        "type": "Point",
+        "coordinates": [
+          7.008163209421258,
+          51.23995455449153
+        ]
+      },
+      "1": {
+        "type": "Point",
+        "coordinates": [
+          7.00962371869859,
+          51.23612879961888
+        ]
+      },
+      "2": {
+        "type": "Point",
+        "coordinates": [
+          7.007791720636505,
+          51.23638701250624
+        ]
+      },
+      "3": {
+        "type": "Point",
+        "coordinates": [
+          7.006388705477971,
+          51.23265118125164
+        ]
+      },
+      "4": {
+        "type": "Point",
+        "coordinates": [
+          7.0050026896533675,
+          51.23676290320344
+        ]
+      },
+      "5": {
+        "type": "Point",
+        "coordinates": [
+          7.004097956066409,
+          51.23348057613879
+        ]
+      },
+      "6": {
+        "type": "Point",
+        "coordinates": [
+          7.004499043275842,
+          51.236925160765
+        ]
+      },
+      "7": {
+        "type": "Point",
+        "coordinates": [
+          7.005971418891175,
+          51.23963404540763
+        ]
+      },
+      "8": {
+        "type": "Point",
+        "coordinates": [
+          7.008732201199825,
+          51.241935477932714
+        ]
+      },
+      "9": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "10": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "11": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "12": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "13": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "14": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "15": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "16": {
+        "type": "Point",
+        "coordinates": []
+      },
+      "17": {
+        "type": "Point",
+        "coordinates": []
+      }
+    },
+    "roundType": "practice",
+    "scorecard": "69dd3986653eceeceb5f7178",
+    "sharedHoles": [],
+    "clubs": [
+      "677e4ffd1921a07acf05d6bb",
+      "5f1340158e4915781b0991ec",
+      "67b601c828064f132f4bcce8",
+      "671b2f78eba9c56f082906a1",
+      "687a5e33bda627b6da62b376",
+      "687a5e33bda627b6da62b37d",
+      "687a5e33bda627b6da62b377",
+      "687a5e33bda627b6da62b380",
+      "58e503852066c32950b82023",
+      "699bf541bda627b6da75f32e",
+      "699bf541bda627b6da75f332",
+      "699bf541bda627b6da75f339",
+      "66b47e56f700c204fa71a531"
+    ],
+    "parCounts": [
+      {
+        "par": 3,
+        "count": 4,
+        "_id": "69dfc505671b039ee396be9e"
+      },
+      {
+        "par": 4,
+        "count": 10,
+        "_id": "69dfc505671b039ee396be9f"
+      },
+      {
+        "par": 5,
+        "count": 4,
+        "_id": "69dfc505671b039ee396bea0"
+      }
+    ],
+    "createdAt": "2026-04-13T18:44:22.978Z",
+    "updatedAt": "2026-04-15T17:04:05.440Z",
+    "__v": 0,
+    "weather": {
+      "temperature": 8.09,
+      "pressure": 1014,
+      "humidity": 84,
+      "windSpeed": 2.57,
+      "windDeg": 320,
+      "openweatherIcon": "09n",
+      "openweatherId": 310,
+      "openweatherText": "Drizzle",
+      "openweatherDescription": "light intensity drizzle rain"
+    },
+    "clubsDistances": {
+      "5730b6ccfc70f6a85989a6a5": 123.05000000000001,
+      "5730b6d0fc70f6a85989ae5f": 33,
+      "5730b6d1fc70f6a85989afef": 41.9,
+      "5730b6d2fc70f6a85989b2b1": 65.74,
+      "5730b6d4fc70f6a85989b6d2": 68.88,
+      "5730b6d4fc70f6a85989b9cd": 87.985,
+      "5730b6d5fc70f6a85989bace": 96.91999999999999,
+      "5730b6d6fc70f6a85989bd9c": 91.015,
+      "5730b6d6fc70f6a85989bea0": 100.22,
+      "5730b6d7fc70f6a85989c16f": 67.495,
+      "5730b6d7fc70f6a85989c272": 110.16,
+      "5730b6d8fc70f6a85989c543": 95.18,
+      "5730b6d8fc70f6a85989c644": 117.985,
+      "5730b6d9fc70f6a85989c914": 130.87,
+      "5730b6dbfc70f6a85989cce2": 137.84,
+      "5730b6e0fc70f6a85989dfef": 140,
+      "5730b6e0fc70f6a85989e080": 135.45499999999998,
+      "5730b6e0fc70f6a85989e09a": 114.805,
+      "5730b6e1fc70f6a85989e22d": 120.17500000000001,
+      "5730b6e1fc70f6a85989e59a": 146.255,
+      "5730b6e2fc70f6a85989e6fe": 140,
+      "5730b6e2fc70f6a85989e7ba": 177.555,
+      "5730b6e3fc70f6a85989eba7": 85.405,
+      "5730b6e4fc70f6a85989f15b": 168.16000000000003,
+      "5829d28386d43e7f1d260779": 79,
+      "5829d28386d43e7f1d26077a": 66,
+      "5829d28386d43e7f1d26077b": 39,
+      "5829d28386d43e7f1d26083f": 78.905,
+      "58e503852066c32950b82023": 92,
+      "58e503852066c32950b82025": 102,
+      "58e503852066c32950b82026": 98,
+      "58e503852066c32950b82027": 112,
+      "58e503852066c32950b82028": 119,
+      "58e503852066c32950b82029": 123,
+      "5e3d3b75a7cc8315ab244b28": 147,
+      "5e3d3b75a7cc8315ab244b2b": 177,
+      "5f1340158e4915781b0991ec": 155,
+      "61dd83b673006f6df896e74e": 162,
+      "61dd992173006f6df89700a1": 134,
+      "61dd992173006f6df89700a2": 144,
+      "6401ec3d080769cbe4350665": 104,
+      "6401ec3d080769cbe4350666": 103,
+      "6401ec3d080769cbe4350668": 103,
+      "6401ec3d080769cbe4350675": 128,
+      "6401ec3d080769cbe4350676": 122,
+      "6401ec3d080769cbe4350677": 125,
+      "65a65b5dfc6e1c9ade0978f8": 175,
+      "66124e53b5a28cdfafb4951f": 88,
+      "66124e53b5a28cdfafb49522": 73,
+      "66124e53b5a28cdfafb49525": 37,
+      "671b2f78eba9c56f082906a1": 144,
+      "677e4ffd1921a07acf05d6bb": 176,
+      "677e53f51921a07acf05d71e": 141,
+      "677e53f51921a07acf05d720": 129,
+      "677e53f51921a07acf05d722": 125,
+      "677e53f51921a07acf05d776": 100,
+      "677e53f51921a07acf05d777": 81,
+      "677e53f51921a07acf05d779": 44,
+      "677e53f51921a07acf05d785": 139,
+      "677e53f51921a07acf05d786": 118,
+      "677e53f51921a07acf05d787": 102,
+      "677e53f51921a07acf05d7ad": 158,
+      "677e53f51921a07acf05d7ae": 149,
+      "67b601c828064f132f4bcce7": 150,
+      "67b601c828064f132f4bcce8": 146,
+      "67b601c828064f132f4bcce9": 120,
+      "687a5e33bda627b6da62b376": 131,
+      "687a5e33bda627b6da62b377": 98,
+      "687a5e33bda627b6da62b37b": 80,
+      "687a5e33bda627b6da62b37d": 117,
+      "687a5e33bda627b6da62b380": 103,
+      "699bf541bda627b6da75f32e": 97,
+      "699bf541bda627b6da75f332": 80,
+      "699bf541bda627b6da75f339": 40
+    },
+    "percentCompleted": 100,
+    "totalHoles": 9,
+    "totalHolesType": "front",
+    "totalShots": 55,
+    "totalToPar": 19,
+    "averageSpeed": 3.737820441228834,
+    "batteryFinish": 0,
+    "batteryStart": 35,
+    "burnedCalories": 597,
+    "finishedAt": "2026-04-13T17:50:00.000Z",
+    "note": "solo",
+    "startedAt": "2026-04-13T15:59:50.000Z",
+    "usedDevice": "ios",
+    "userAgent": "iPhone 15 Pro Max",
+    "walkedDistance": 6862,
+    "walkedSteps": 8578,
+    "waterConsumption": 1102,
+    "startHole": "676a2724f5d32528a6c00f45",
+    "useForHci": true,
+    "sd": 28.8,
+    "hci": 22.6,
+    "hciCap": {
+      "kind": "soft",
+      "value": 22.8
+    },
+    "strokesGained": {
+      "PGA": -21.049000000000007,
+      "LPGA": -18.933952700000003,
+      "MEN1": -19.5382245,
+      "MEN3": -18.624389299999994,
+      "MEN5": -17.691325099999997,
+      "MEN7": -16.824488199999994,
+      "MEN9": -15.963185699999999,
+      "MEN18": -11.838382500000002,
+      "MEN27": -7.1931594000000025,
+      "MEN36": -2.3633545000000007,
+      "WOMEN1": -17.0496991,
+      "WOMEN3": -15.8593143,
+      "WOMEN5": -14.668154800000005,
+      "WOMEN7": -13.442112599999996,
+      "WOMEN9": -12.1380648,
+      "WOMEN18": -6.0410710000000005,
+      "WOMEN27": -0.5927474999999989,
+      "WOMEN36": 4.9365068999999995,
+      "MEN_SCRATCH": -20.004078099999997,
+      "WOMEN_SCRATCH": -17.629327999999994
+    },
+    "firAvg": 42.857142857142854,
+    "girAvg": 0,
+    "hasAiReport": true,
+    "aiReportId": "69dd4c51053d7d0a8393077b",
+    "hciAvg10": 21.950000000000003,
+    "firAvg10": 43.095238095238095,
+    "girAvg10": 4.2063492063492065,
+    "sgAvg10": -9.27519063,
+    "wttAvg10": 1.9305555555555554
+  },
+  "message": ""
+}

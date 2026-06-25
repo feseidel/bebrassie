@@ -1,0 +1,169 @@
+from bebrassie import BebrassieClient
+import json
+import urllib.parse
+
+SG_BENCHMARKS = [
+    "PGA", "LPGA",
+    "MEN1", "MEN3", "MEN5", "MEN7", "MEN9",
+    "MEN18", "MEN27", "MEN36",
+    "MEN_SCRATCH", "WOMEN_SCRATCH"
+]
+
+def choose_sg_benchmark():
+    print("\n=== Strokes Gained Benchmark auswählen ===")
+    print("Verfügbare Optionen:")
+    for b in SG_BENCHMARKS:
+        print(" -", b)
+    print("\nEnter drücken für Standard: MEN18")
+
+    choice = input("Benchmark: ").strip().upper()
+    if choice == "":
+        return "MEN18"
+    if choice not in SG_BENCHMARKS:
+        print(f"Ungültig, nehme MEN18.")
+        return "MEN18"
+    return choice
+
+
+def stableford_for_hole(par, strokes):
+    if par is None or strokes is None:
+        return None
+    points = 2 + (par - strokes)
+    return max(points, 0)
+
+
+def print_scorecard(r):
+    print("\n=== Runde ===")
+    print(f"ID:           {r['id']}")
+    print(f"Datum:        {r['date']}")
+    print(f"Platz:        {r['course']}")
+    print(f"Tee:          {r['tee']}")
+    print(f"Score:        {r['score']}")
+    print(f"Stableford:   {r['stableford']}")
+    print(f"Notiz:        {r['note']}")
+
+    print("\n=== Scorecard ===")
+
+    sc = r.get("scorecard", {})
+    holes = sc.get("holes", [])
+
+    if not holes:
+        print("Keine Scorecard-Daten verfügbar.")
+        return
+
+    print(f"{'Loch':<6} {'Par':<4} {'Schläge':<8} {'Putts':<6} {'HC-Score':<9} {'Stableford':<11}")
+
+    total_sf = 0
+
+    for idx, h in enumerate(holes, start=1):
+        par = h.get("par")
+        shots = h.get("numShots")
+        putts = h.get("numPutts")
+        hcscore = h.get("hcScore")
+
+        sf = stableford_for_hole(par, hcscore)
+        if sf is None:
+            sf_out = "-"
+        else:
+            sf_out = sf
+            total_sf += sf
+
+        print(
+            f"{idx:02d}     {par:<4} {shots:<8} {putts:<6} {hcscore:<9} {sf_out:<11}"
+        )
+
+    print(f"\nStableford gesamt (Scorecard-basiert): {total_sf}")
+
+    print("\n=== Netto-Stableford ===")
+    print("Platz-HCP / Vorgabenverteilung nicht vorhanden → Netto-Stableford wird später ergänzt.")
+
+    print("\n=== Handicap-Differential ===")
+    print("Course Rating / Slope fehlen hier → Berechnung wird später ergänzt.")
+
+
+def fetch_shots_for_round(client, round_id):
+    query_obj = {"round": round_id}
+    query_json = json.dumps(query_obj)
+    query_encoded = urllib.parse.quote(query_json)
+
+    path = f"Shot?limit=999&query={query_encoded}"
+    resp = client.api_get(path)
+
+    return resp.get("data", [])
+
+
+def print_shots(shots, sg_key, club_map):
+    print("\n=== Schläge der Runde (Shot-API) ===")
+    print(f"SG-Benchmark: {sg_key}")
+
+    if not shots:
+        print("Keine Schläge gefunden.")
+        return
+
+    def shot_number(s):
+        return s.get("number") or s.get("shotNumber") or 0
+
+    shots_sorted = sorted(shots, key=shot_number)
+
+    print(
+        f"{'Nr':<4} {'Loch':<5} {'SG':<8} {'Schläger':<28} "
+        f"{'Distanz':<14} {'Höhe':<10} {'Typ':<15}"
+    )
+
+    for s in shots_sorted:
+        nr = s.get("number") or s.get("shotNumber") or ""
+        hole = s.get("holeNumber") or s.get("hole") or ""
+        sg_dict = s.get("strokesGained") or {}
+        sg = sg_dict.get(sg_key, "")
+
+        club_id = s.get("club") or s.get("clubId") or ""
+        club_name = club_map.get(club_id, club_id)
+
+        dist = s.get("distance") or s.get("length") or ""
+        height = s.get("height") or s.get("elevation") or ""
+        stype = s.get("shotType") or s.get("type") or ""
+
+        print(
+            f"{nr:<4} {hole:<5} {sg!s:<8} {club_name:<28} "
+            f"{dist!s:<14} {height!s:<10} {stype:<15}"
+        )
+
+
+def build_club_map(r):
+    """
+    Baut ein Mapping: Club-ID → Club-Name
+    """
+    clubs = r["raw"].get("clubs", [])
+    club_map = {}
+
+    # Wir haben nur IDs – also benennen wir sie sinnvoll
+    for cid in clubs:
+        club_map[cid] = f"Club {cid[:6]}"
+
+    return club_map
+
+
+if __name__ == "__main__":
+    print("=== Bebrassie – Runde laden ===\n")
+
+    try:
+        client = BebrassieClient()
+
+        round_id = input("Bitte Round-ID eingeben: ").strip()
+        if not round_id:
+            print("❌ Keine ID eingegeben.")
+            raise SystemExit(1)
+
+        sg_key = choose_sg_benchmark()
+
+        r = client.get_round_by_id(round_id)
+        print_scorecard(r)
+
+        club_map = build_club_map(r)
+
+        shots = fetch_shots_for_round(client, round_id)
+        print_shots(shots, sg_key, club_map)
+
+    except Exception as e:
+        print("\n❌ FEHLER:")
+        print(e)

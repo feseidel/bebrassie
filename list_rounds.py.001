@@ -1,0 +1,22 @@
+from bebrassie import BebrassieClient
+
+if __name__ == "__main__":
+    print("=== Bebrassie – Rundenliste ===\n")
+
+    try:
+        client = BebrassieClient()
+        rounds = client.list_rounds(limit=50)
+
+        print("\n=== Deine letzten Runden ===\n")
+
+        for idx, r in enumerate(rounds, start=1):
+            nr = f"{idx:04d}"
+            print(
+                f"{nr}  {r['date']}  |  {r['course']}  |  Tee: {r['tee']}  |  "
+                f"Score: {r['score']}  |  Stableford: {r['stableford']}  |  "
+                f"Note: {r['note']}  |  ID: {r['id']}"
+            )
+
+    except Exception as e:
+        print("\n❌ FEHLER:")
+        print(e)

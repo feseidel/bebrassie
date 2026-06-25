@@ -1,0 +1,1528 @@
+{
+  "round_id": "69dd3986653eceeceb5f7190",
+  "round_data": {
+    "success": true,
+    "data": {
+      "_id": "69dd3986653eceeceb5f7190",
+      "roundRating": 0,
+      "scoreOnly": false,
+      "signedRound": true,
+      "signedRoundOnce": true,
+      "course": "676a271ff5d32528a6c008b9",
+      "user": "5c5439a24c2db044dc0c51ef",
+      "courseTee": "676a2724f5d32528a6c00e88",
+      "pinPositions": {
+        "0": {
+          "type": "Point",
+          "coordinates": [
+            7.008163209421258,
+            51.23995455449153
+          ]
+        },
+        "1": {
+          "type": "Point",
+          "coordinates": [
+            7.00962371869859,
+            51.23612879961888
+          ]
+        },
+        "2": {
+          "type": "Point",
+          "coordinates": [
+            7.007791720636505,
+            51.23638701250624
+          ]
+        },
+        "3": {
+          "type": "Point",
+          "coordinates": [
+            7.006388705477971,
+            51.23265118125164
+          ]
+        },
+        "4": {
+          "type": "Point",
+          "coordinates": [
+            7.0050026896533675,
+            51.23676290320344
+          ]
+        },
+        "5": {
+          "type": "Point",
+          "coordinates": [
+            7.004097956066409,
+            51.23348057613879
+          ]
+        },
+        "6": {
+          "type": "Point",
+          "coordinates": [
+            7.004499043275842,
+            51.236925160765
+          ]
+        },
+        "7": {
+          "type": "Point",
+          "coordinates": [
+            7.005971418891175,
+            51.23963404540763
+          ]
+        },
+        "8": {
+          "type": "Point",
+          "coordinates": [
+            7.008732201199825,
+            51.241935477932714
+          ]
+        },
+        "9": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "10": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "11": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "12": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "13": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "14": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "15": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "16": {
+          "type": "Point",
+          "coordinates": []
+        },
+        "17": {
+          "type": "Point",
+          "coordinates": []
+        }
+      },
+      "roundType": "practice",
+      "scorecard": "69dd3986653eceeceb5f7178",
+      "sharedHoles": [],
+      "clubs": [
+        "677e4ffd1921a07acf05d6bb",
+        "5f1340158e4915781b0991ec",
+        "67b601c828064f132f4bcce8",
+        "671b2f78eba9c56f082906a1",
+        "687a5e33bda627b6da62b376",
+        "687a5e33bda627b6da62b37d",
+        "687a5e33bda627b6da62b377",
+        "687a5e33bda627b6da62b380",
+        "58e503852066c32950b82023",
+        "699bf541bda627b6da75f32e",
+        "699bf541bda627b6da75f332",
+        "699bf541bda627b6da75f339",
+        "66b47e56f700c204fa71a531"
+      ],
+      "parCounts": [
+        {
+          "par": 3,
+          "count": 4,
+          "_id": "69dfb52b671b039ee3966920"
+        },
+        {
+          "par": 4,
+          "count": 10,
+          "_id": "69dfb52b671b039ee3966921"
+        },
+        {
+          "par": 5,
+          "count": 4,
+          "_id": "69dfb52b671b039ee3966922"
+        }
+      ],
+      "createdAt": "2026-04-13T18:44:22.978Z",
+      "updatedAt": "2026-04-15T15:56:27.217Z",
+      "__v": 0,
+      "weather": {
+        "temperature": 8.09,
+        "pressure": 1014,
+        "humidity": 84,
+        "windSpeed": 2.57,
+        "windDeg": 320,
+        "openweatherIcon": "09n",
+        "openweatherId": 310,
+        "openweatherText": "Drizzle",
+        "openweatherDescription": "light intensity drizzle rain"
+      },
+      "clubsDistances": {
+        "5730b6ccfc70f6a85989a6a5": 123.05000000000001,
+        "5730b6d0fc70f6a85989ae5f": 33,
+        "5730b6d1fc70f6a85989afef": 41.9,
+        "5730b6d2fc70f6a85989b2b1": 65.74,
+        "5730b6d4fc70f6a85989b6d2": 68.88,
+        "5730b6d4fc70f6a85989b9cd": 87.985,
+        "5730b6d5fc70f6a85989bace": 96.91999999999999,
+        "5730b6d6fc70f6a85989bd9c": 91.015,
+        "5730b6d6fc70f6a85989bea0": 100.22,
+        "5730b6d7fc70f6a85989c16f": 67.495,
+        "5730b6d7fc70f6a85989c272": 110.16,
+        "5730b6d8fc70f6a85989c543": 95.18,
+        "5730b6d8fc70f6a85989c644": 117.985,
+        "5730b6d9fc70f6a85989c914": 130.87,
+        "5730b6dbfc70f6a85989cce2": 137.84,
+        "5730b6e0fc70f6a85989dfef": 140,
+        "5730b6e0fc70f6a85989e080": 135.45499999999998,
+        "5730b6e0fc70f6a85989e09a": 114.805,
+        "5730b6e1fc70f6a85989e22d": 120.17500000000001,
+        "5730b6e1fc70f6a85989e59a": 146.255,
+        "5730b6e2fc70f6a85989e6fe": 140,
+        "5730b6e2fc70f6a85989e7ba": 177.555,
+        "5730b6e3fc70f6a85989eba7": 85.405,
+        "5730b6e4fc70f6a85989f15b": 168.16000000000003,
+        "5829d28386d43e7f1d260779": 79,
+        "5829d28386d43e7f1d26077a": 66,
+        "5829d28386d43e7f1d26077b": 39,
+        "5829d28386d43e7f1d26083f": 78.905,
+        "58e503852066c32950b82023": 92,
+        "58e503852066c32950b82025": 102,
+        "58e503852066c32950b82026": 98,
+        "58e503852066c32950b82027": 112,
+        "58e503852066c32950b82028": 119,
+        "58e503852066c32950b82029": 123,
+        "5e3d3b75a7cc8315ab244b28": 147,
+        "5e3d3b75a7cc8315ab244b2b": 177,
+        "5f1340158e4915781b0991ec": 155,
+        "61dd83b673006f6df896e74e": 162,
+        "61dd992173006f6df89700a1": 134,
+        "61dd992173006f6df89700a2": 144,
+        "6401ec3d080769cbe4350665": 104,
+        "6401ec3d080769cbe4350666": 103,
+        "6401ec3d080769cbe4350668": 103,
+        "6401ec3d080769cbe4350675": 128,
+        "6401ec3d080769cbe4350676": 122,
+        "6401ec3d080769cbe4350677": 125,
+        "65a65b5dfc6e1c9ade0978f8": 175,
+        "66124e53b5a28cdfafb4951f": 88,
+        "66124e53b5a28cdfafb49522": 73,
+        "66124e53b5a28cdfafb49525": 37,
+        "671b2f78eba9c56f082906a1": 144,
+        "677e4ffd1921a07acf05d6bb": 176,
+        "677e53f51921a07acf05d71e": 141,
+        "677e53f51921a07acf05d720": 129,
+        "677e53f51921a07acf05d722": 125,
+        "677e53f51921a07acf05d776": 100,
+        "677e53f51921a07acf05d777": 81,
+        "677e53f51921a07acf05d779": 44,
+        "677e53f51921a07acf05d785": 139,
+        "677e53f51921a07acf05d786": 118,
+        "677e53f51921a07acf05d787": 102,
+        "677e53f51921a07acf05d7ad": 158,
+        "677e53f51921a07acf05d7ae": 149,
+        "67b601c828064f132f4bcce7": 150,
+        "67b601c828064f132f4bcce8": 146,
+        "67b601c828064f132f4bcce9": 120,
+        "687a5e33bda627b6da62b376": 131,
+        "687a5e33bda627b6da62b377": 98,
+        "687a5e33bda627b6da62b37b": 80,
+        "687a5e33bda627b6da62b37d": 117,
+        "687a5e33bda627b6da62b380": 103,
+        "699bf541bda627b6da75f32e": 97,
+        "699bf541bda627b6da75f332": 80,
+        "699bf541bda627b6da75f339": 40
+      },
+      "percentCompleted": 100,
+      "totalHoles": 9,
+      "totalHolesType": "front",
+      "totalShots": 55,
+      "totalToPar": 19,
+      "averageSpeed": 3.737820441228834,
+      "batteryFinish": 0,
+      "batteryStart": 35,
+      "burnedCalories": 597,
+      "finishedAt": "2026-04-13T17:50:00.000Z",
+      "note": "solo",
+      "startedAt": "2026-04-13T15:59:50.000Z",
+      "usedDevice": "ios",
+      "userAgent": "iPhone 15 Pro Max",
+      "walkedDistance": 6862,
+      "walkedSteps": 8578,
+      "waterConsumption": 1102,
+      "startHole": "676a2724f5d32528a6c00f45",
+      "useForHci": true,
+      "sd": 28.8,
+      "hci": 22.6,
+      "hciCap": {
+        "kind": "soft",
+        "value": 22.8
+      },
+      "strokesGained": {
+        "PGA": -21.049000000000007,
+        "LPGA": -18.933952700000003,
+        "MEN1": -19.5382245,
+        "MEN3": -18.624389299999994,
+        "MEN5": -17.691325099999997,
+        "MEN7": -16.824488199999994,
+        "MEN9": -15.963185699999999,
+        "MEN18": -11.838382500000002,
+        "MEN27": -7.1931594000000025,
+        "MEN36": -2.3633545000000007,
+        "WOMEN1": -17.0496991,
+        "WOMEN3": -15.8593143,
+        "WOMEN5": -14.668154800000005,
+        "WOMEN7": -13.442112599999996,
+        "WOMEN9": -12.1380648,
+        "WOMEN18": -6.0410710000000005,
+        "WOMEN27": -0.5927474999999989,
+        "WOMEN36": 4.9365068999999995,
+        "MEN_SCRATCH": -20.004078099999997,
+        "WOMEN_SCRATCH": -17.629327999999994
+      },
+      "firAvg": 42.857142857142854,
+      "girAvg": 0,
+      "hasAiReport": true,
+      "aiReportId": "69dd4c51053d7d0a8393077b",
+      "hciAvg10": 21.950000000000003,
+      "firAvg10": 43.095238095238095,
+      "girAvg10": 4.2063492063492065,
+      "sgAvg10": -9.27519063,
+      "wttAvg10": 1.9305555555555554
+    },
+    "message": ""
+  },
+  "shots": [
+    {
+      "id": "69dd494cbda627b6da7a32af",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "67b601c828064f132f4bcce8",
+      "shotFrom": "tee",
+      "shotTo": "fairway",
+      "shotType": "teeShot",
+      "remainingDistance": 310.43,
+      "start": [
+        7.009976143599901,
+        51.24209653512219
+      ],
+      "end": [
+        7.010121506335729,
+        51.240704611006606
+      ],
+      "distance": 155.1053357517138,
+      "elevation": 0,
+      "sg": -0.16131560000000045
+    },
+    {
+      "id": "69dd494cbda627b6da7a32d6",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "687a5e33bda627b6da62b37d",
+      "shotFrom": "fairway",
+      "shotTo": "bunker",
+      "shotType": "shotToGreen",
+      "remainingDistance": 159.81,
+      "start": [
+        7.010121506335729,
+        51.240704611006606
+      ],
+      "end": [
+        7.009762439973283,
+        51.24053756515923
+      ],
+      "distance": 31.14184852228694,
+      "elevation": 0,
+      "sg": -0.9704479999999998
+    },
+    {
+      "id": "69dd494cbda627b6da7a330e",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "687a5e33bda627b6da62b377",
+      "shotFrom": "bunker",
+      "shotTo": "fairway",
+      "shotType": "bunker",
+      "remainingDistance": 128.83,
+      "start": [
+        7.009762439973283,
+        51.24053756515923
+      ],
+      "end": [
+        7.008442571718991,
+        51.24005948134604
+      ],
+      "distance": 106.15206482119873,
+      "elevation": 0,
+      "sg": 0.08994279999999977
+    },
+    {
+      "id": "69dd494dbda627b6da7a339e",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "fairway",
+      "shotTo": "green",
+      "shotType": "chip",
+      "remainingDistance": 22.68,
+      "start": [
+        7.008442571718991,
+        51.24005948134604
+      ],
+      "end": [
+        7.008011589096242,
+        51.23991048455875
+      ],
+      "distance": 34.2731830898398,
+      "elevation": 0,
+      "sg": -0.4882591999999999
+    },
+    {
+      "id": "69dd3987bda627b6da711057",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 11.64,
+      "start": [
+        7.008011589096242,
+        51.23991048455875
+      ],
+      "end": [
+        7.008135958194192,
+        51.239950340121965
+      ],
+      "distance": 9.7262499914247,
+      "elevation": 0,
+      "sg": -0.4150471
+    },
+    {
+      "id": "69dd3988bda627b6da71106e",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 1.95,
+      "start": [
+        7.008135958194192,
+        51.239950340121965
+      ],
+      "end": [
+        7.008169563008559,
+        51.23995035655145
+      ],
+      "distance": 2.3393905908903827,
+      "elevation": 0,
+      "sg": -0.40563459999999996
+    },
+    {
+      "id": "69dd3988bda627b6da711094",
+      "number": 6,
+      "courseHole": "676a2724f5d32528a6c00f45",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 0.64,
+      "start": [
+        7.008169563008559,
+        51.23995035655145
+      ],
+      "end": [
+        7.008163209421258,
+        51.23995455449153
+      ],
+      "distance": 0.6430588574776508,
+      "elevation": 0,
+      "sg": 0.06903970000000004
+    },
+    {
+      "id": "69dd4a83bda627b6da7ad926",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "677e4ffd1921a07acf05d6bb",
+      "shotFrom": "tee",
+      "shotTo": "fairway",
+      "shotType": "teeShot",
+      "remainingDistance": 424.21,
+      "start": [
+        7.006832000000001,
+        51.23951869999996
+      ],
+      "end": [
+        7.0076482,
+        51.238025100000016
+      ],
+      "distance": 175.53187256495414,
+      "elevation": 0,
+      "sg": 0.16267169999999975
+    },
+    {
+      "id": "69dd4a83bda627b6da7ad932",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "687a5e33bda627b6da62b376",
+      "shotFrom": "fairway",
+      "shotTo": "rough",
+      "shotType": "transport",
+      "remainingDistance": 251.75,
+      "start": [
+        7.0076482,
+        51.238025100000016
+      ],
+      "end": [
+        7.009430399999999,
+        51.2373365
+      ],
+      "distance": 145.79785371823647,
+      "elevation": 0,
+      "sg": -0.08398999999999957
+    },
+    {
+      "id": "69dd4a84bda627b6da7ad973",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "687a5e33bda627b6da62b377",
+      "shotFrom": "rough",
+      "shotTo": "rough",
+      "shotType": "shotToGreen",
+      "remainingDistance": 134.96,
+      "start": [
+        7.009430399999999,
+        51.2373365
+      ],
+      "end": [
+        7.009324199999999,
+        51.23662919999998
+      ],
+      "distance": 78.99493424979636,
+      "elevation": 0,
+      "sg": -0.44727570000000005
+    },
+    {
+      "id": "69dd4a84bda627b6da7ad97f",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "687a5e33bda627b6da62b37d",
+      "shotFrom": "rough",
+      "shotTo": "rough",
+      "shotType": "chip",
+      "remainingDistance": 59.42,
+      "start": [
+        7.009324199999999,
+        51.23662919999998
+      ],
+      "end": [
+        7.009838615672717,
+        51.23597636130626
+      ],
+      "distance": 80.94611586307019,
+      "elevation": 0,
+      "sg": -0.6826035999999998
+    },
+    {
+      "id": "69dd4a84bda627b6da7ad9a5",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "rough",
+      "shotTo": "green",
+      "shotType": "chip",
+      "remainingDistance": 22.61,
+      "start": [
+        7.009838615672717,
+        51.23597636130626
+      ],
+      "end": [
+        7.009585240303212,
+        51.23610848386036
+      ],
+      "distance": 22.956721319713807,
+      "elevation": 0,
+      "sg": -0.07610850000000013
+    },
+    {
+      "id": "69dd398bbda627b6da7115d9",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 3.5,
+      "start": [
+        7.009585240303212,
+        51.23610848386036
+      ],
+      "end": [
+        7.009616712760191,
+        51.23612628546138
+      ],
+      "distance": 2.9528392071899714,
+      "elevation": 0,
+      "sg": -0.1796333000000001
+    },
+    {
+      "id": "69dd398bbda627b6da7115e6",
+      "number": 6,
+      "courseHole": "676a2724f5d32528a6c00f46",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 0.56,
+      "start": [
+        7.009616712760191,
+        51.23612628546138
+      ],
+      "end": [
+        7.00962371869859,
+        51.23612879961888
+      ],
+      "distance": 0.5621935197369078,
+      "elevation": 0,
+      "sg": 0.05720170000000002
+    },
+    {
+      "id": "69dd4ab4bda627b6da7aeddf",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f47",
+      "club": "687a5e33bda627b6da62b37d",
+      "shotFrom": "tee",
+      "shotTo": "fairway",
+      "shotType": "teeShot",
+      "remainingDistance": 130.53,
+      "start": [
+        7.0092505,
+        51.23564959999996
+      ],
+      "end": [
+        7.008078559702948,
+        51.236309082849175
+      ],
+      "distance": 109.70234431332392,
+      "elevation": 0,
+      "sg": -0.31600189999999984
+    },
+    {
+      "id": "69dd4ab4bda627b6da7aee06",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f47",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "fairway",
+      "shotTo": "green",
+      "shotType": "chip",
+      "remainingDistance": 21.77,
+      "start": [
+        7.008078559702948,
+        51.236309082849175
+      ],
+      "end": [
+        7.007795918825507,
+        51.236395582651596
+      ],
+      "distance": 21.90243537899744,
+      "elevation": 0,
+      "sg": 0.5134915
+    },
+    {
+      "id": "69dd3989bda627b6da711490",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f47",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 1,
+      "start": [
+        7.007795918825507,
+        51.236395582651596
+      ],
+      "end": [
+        7.007791720636505,
+        51.23638701250624
+      ],
+      "distance": 0.9967713342234201,
+      "elevation": 0,
+      "sg": 0.23103640000000003
+    },
+    {
+      "id": "69dd4afdbda627b6da7b1323",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "67b601c828064f132f4bcce8",
+      "shotFrom": "tee",
+      "shotTo": "roughout",
+      "shotType": "teeShot",
+      "remainingDistance": 368.44,
+      "start": [
+        7.006675699999999,
+        51.23572989999997
+      ],
+      "end": [
+        7.0079947,
+        51.23432600000004
+      ],
+      "distance": 181.11407598090375,
+      "elevation": 0,
+      "sg": -0.055542499999999606
+    },
+    {
+      "id": "69dd4afdbda627b6da7b1356",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "687a5e33bda627b6da62b376",
+      "shotFrom": "roughout",
+      "shotTo": "roughout",
+      "shotType": "transport",
+      "remainingDistance": 217.22,
+      "start": [
+        7.0079947,
+        51.23432600000004
+      ],
+      "end": [
+        7.0074524,
+        51.233253700000006
+      ],
+      "distance": 125.06967325350287,
+      "elevation": 0,
+      "sg": 0.015595399999999593
+    },
+    {
+      "id": "69dd4afdbda627b6da7b1377",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "687a5e33bda627b6da62b380",
+      "shotFrom": "roughout",
+      "shotTo": "rough",
+      "shotType": "shotToGreen",
+      "remainingDistance": 99.87,
+      "start": [
+        7.0074524,
+        51.233253700000006
+      ],
+      "end": [
+        7.007263700000001,
+        51.233148700000015
+      ],
+      "distance": 17.576390688420446,
+      "elevation": 0,
+      "sg": -0.8722968999999998
+    },
+    {
+      "id": "69dd4afdbda627b6da7b13e5",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "699bf541bda627b6da75f32e",
+      "shotFrom": "rough",
+      "shotTo": "fairway",
+      "shotType": "shotToGreen",
+      "remainingDistance": 82.29,
+      "start": [
+        7.007263700000001,
+        51.233148700000015
+      ],
+      "end": [
+        7.006716800000001,
+        51.2328737
+      ],
+      "distance": 48.8363374029961,
+      "elevation": 0,
+      "sg": -0.6863834999999998
+    },
+    {
+      "id": "69dd4afdbda627b6da7b13ff",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "fairway",
+      "shotTo": "rough",
+      "shotType": "pitch",
+      "remainingDistance": 33.68,
+      "start": [
+        7.006716800000001,
+        51.2328737
+      ],
+      "end": [
+        7.0065050548024566,
+        51.2327358867642
+      ],
+      "distance": 21.264556147043443,
+      "elevation": 0,
+      "sg": -0.7299114000000002
+    },
+    {
+      "id": "69dd4afebda627b6da7b1441",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "687a5e33bda627b6da62b380",
+      "shotFrom": "rough",
+      "shotTo": "green",
+      "shotType": "chip",
+      "remainingDistance": 12.42,
+      "start": [
+        7.0065050548024566,
+        51.2327358867642
+      ],
+      "end": [
+        7.006406309733966,
+        51.23267428024349
+      ],
+      "distance": 9.705428338293254,
+      "elevation": 0,
+      "sg": -0.17347080000000004
+    },
+    {
+      "id": "69dd3989bda627b6da71149e",
+      "number": 6,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 2.85,
+      "start": [
+        7.006406309733966,
+        51.23267428024349
+      ],
+      "end": [
+        7.006382361421208,
+        51.23265626831895
+      ],
+      "distance": 2.606076228239238,
+      "elevation": 0,
+      "sg": -0.2530979
+    },
+    {
+      "id": "69dd3989bda627b6da7114b1",
+      "number": 7,
+      "courseHole": "676a2724f5d32528a6c00f48",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 0.72,
+      "start": [
+        7.006382361421208,
+        51.23265626831895
+      ],
+      "end": [
+        7.006388705477971,
+        51.23265118125164
+      ],
+      "distance": 0.7176868062833566,
+      "elevation": 0,
+      "sg": 0.08391140000000008
+    },
+    {
+      "id": "69dd4b35bda627b6da7b3198",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": "677e4ffd1921a07acf05d6bb",
+      "shotFrom": "tee",
+      "shotTo": "fairway",
+      "shotType": "teeShot",
+      "remainingDistance": 448.61,
+      "start": [
+        7.00582,
+        51.23297969999999
+      ],
+      "end": [
+        7.006266200000001,
+        51.23428089999999
+      ],
+      "distance": 147.9844579731049,
+      "elevation": 0,
+      "sg": 0.15833619999999993
+    },
+    {
+      "id": "69dd4b35bda627b6da7b31a6",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": "687a5e33bda627b6da62b37d",
+      "shotFrom": "fairway",
+      "shotTo": "fairway",
+      "shotType": "transport",
+      "remainingDistance": 289.67,
+      "start": [
+        7.006266200000001,
+        51.23428089999999
+      ],
+      "end": [
+        7.0060518,
+        51.235352500000005
+      ],
+      "distance": 120.08782089414366,
+      "elevation": 0,
+      "sg": -0.27083999999999975
+    },
+    {
+      "id": "69dd4b35bda627b6da7b31c5",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": "687a5e33bda627b6da62b377",
+      "shotFrom": "fairway",
+      "shotTo": "rough",
+      "shotType": "shotToGreen",
+      "remainingDistance": 173,
+      "start": [
+        7.0060518,
+        51.235352500000005
+      ],
+      "end": [
+        7.005238589890908,
+        51.23623799062756
+      ],
+      "distance": 113.5790807919,
+      "elevation": 0,
+      "sg": -1.2260969
+    },
+    {
+      "id": "69dd4b35bda627b6da7b31d1",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": null,
+      "shotFrom": "rough",
+      "shotTo": "fairway",
+      "shotType": "penalty",
+      "remainingDistance": 60.63,
+      "start": [
+        7.005238589890908,
+        51.23623799062756
+      ],
+      "end": [
+        7.0056377,
+        51.23618669999999
+      ],
+      "distance": 28.365470747985512,
+      "elevation": 0,
+      "sg": null
+    },
+    {
+      "id": "69dd4b35bda627b6da7b31df",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "fairway",
+      "shotTo": "green",
+      "shotType": "shotToGreen",
+      "remainingDistance": 77.84,
+      "start": [
+        7.0056377,
+        51.23618669999999
+      ],
+      "end": [
+        7.005178398608702,
+        51.236657060029046
+      ],
+      "distance": 61.30224237948311,
+      "elevation": 0,
+      "sg": -0.21799560000000007
+    },
+    {
+      "id": "69dd3989bda627b6da7114bd",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 16.98,
+      "start": [
+        7.005178398608702,
+        51.236657060029046
+      ],
+      "end": [
+        7.005035054744242,
+        51.23676327143585
+      ],
+      "distance": 15.461935601632238,
+      "elevation": 0,
+      "sg": -0.26530189999999987
+    },
+    {
+      "id": "69dd3989bda627b6da7114fd",
+      "number": 6,
+      "courseHole": "676a2724f5d32528a6c00f49",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 2.25,
+      "start": [
+        7.005035054744242,
+        51.23676327143585
+      ],
+      "end": [
+        7.0050026896533675,
+        51.23676290320344
+      ],
+      "distance": 2.2536149711234374,
+      "elevation": 0,
+      "sg": 0.733136
+    },
+    {
+      "id": "69dd4bb4bda627b6da7b7caf",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": "67b601c828064f132f4bcce8",
+      "shotFrom": "tee",
+      "shotTo": "rough",
+      "shotType": "teeShot",
+      "remainingDistance": 326.55,
+      "start": [
+        7.004903199999999,
+        51.2362947
+      ],
+      "end": [
+        7.004830496685482,
+        51.23461910712004
+      ],
+      "distance": 186.38617091229176,
+      "elevation": 0,
+      "sg": -0.8793766999999995
+    },
+    {
+      "id": "69dd4bb4bda627b6da7b7da9",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": null,
+      "shotFrom": "rough",
+      "shotTo": "fairway",
+      "shotType": "penalty",
+      "remainingDistance": 136.49,
+      "start": [
+        7.004830496685482,
+        51.23461910712004
+      ],
+      "end": [
+        7.0048786,
+        51.23467930000001
+      ],
+      "distance": 7.484285594212892,
+      "elevation": 0,
+      "sg": null
+    },
+    {
+      "id": "69dd4bb5bda627b6da7b7df3",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": "687a5e33bda627b6da62b37d",
+      "shotFrom": "fairway",
+      "shotTo": "rough",
+      "shotType": "shotToGreen",
+      "remainingDistance": 143.95,
+      "start": [
+        7.0048786,
+        51.23467930000001
+      ],
+      "end": [
+        7.0047422,
+        51.23378679999999
+      ],
+      "distance": 99.69481292026956,
+      "elevation": 0,
+      "sg": -0.4119568
+    },
+    {
+      "id": "69dd4bb5bda627b6da7b7e00",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": "699bf541bda627b6da75f32e",
+      "shotFrom": "rough",
+      "shotTo": "rough",
+      "shotType": "pitch",
+      "remainingDistance": 56.32,
+      "start": [
+        7.0047422,
+        51.23378679999999
+      ],
+      "end": [
+        7.004515443701636,
+        51.23369705335861
+      ],
+      "distance": 18.677247050509187,
+      "elevation": 0,
+      "sg": -0.8680832
+    },
+    {
+      "id": "69dd4bb5bda627b6da7b7e0d",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "rough",
+      "shotTo": "green",
+      "shotType": "pitch",
+      "remainingDistance": 37.74,
+      "start": [
+        7.004515443701636,
+        51.23369705335861
+      ],
+      "end": [
+        7.004054895391342,
+        51.23346985998299
+      ],
+      "distance": 40.82150436772352,
+      "elevation": 0,
+      "sg": 0.12004759999999992
+    },
+    {
+      "id": "69dd398abda627b6da711509",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 3.23,
+      "start": [
+        7.004054895391342,
+        51.23346985998299
+      ],
+      "end": [
+        7.0041061424699365,
+        51.233481471093086
+      ],
+      "distance": 3.794461084728603,
+      "elevation": 0,
+      "sg": -0.2013722
+    },
+    {
+      "id": "69dd398abda627b6da711530",
+      "number": 6,
+      "courseHole": "676a2724f5d32528a6c00f4a",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 0.58,
+      "start": [
+        7.0041061424699365,
+        51.233481471093086
+      ],
+      "end": [
+        7.004097956066409,
+        51.23348057613879
+      ],
+      "distance": 0.5785964810935161,
+      "elevation": 0,
+      "sg": 0.05720170000000002
+    },
+    {
+      "id": "69dd4c01bda627b6da7bbf53",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f4b",
+      "club": "677e4ffd1921a07acf05d6bb",
+      "shotFrom": "tee",
+      "shotTo": "rough",
+      "shotType": "teeShot",
+      "remainingDistance": 338.38,
+      "start": [
+        7.003669400000001,
+        51.23396149999999
+      ],
+      "end": [
+        7.004213621346924,
+        51.23548271894518
+      ],
+      "distance": 173.34359752271953,
+      "elevation": 0,
+      "sg": -0.8519384000000003
+    },
+    {
+      "id": "69dd4c02bda627b6da7bbf5f",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f4b",
+      "club": null,
+      "shotFrom": "rough",
+      "shotTo": "fairway",
+      "shotType": "penalty",
+      "remainingDistance": 161.62,
+      "start": [
+        7.004213621346924,
+        51.23548271894518
+      ],
+      "end": [
+        7.0039697,
+        51.23563139999999
+      ],
+      "distance": 23.700616223658663,
+      "elevation": 0,
+      "sg": null
+    },
+    {
+      "id": "69dd4c02bda627b6da7bbfa0",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f4b",
+      "club": "687a5e33bda627b6da62b37d",
+      "shotFrom": "fairway",
+      "shotTo": "rough",
+      "shotType": "shotToGreen",
+      "remainingDistance": 148.51,
+      "start": [
+        7.0039697,
+        51.23563139999999
+      ],
+      "end": [
+        7.004322260131878,
+        51.23669077487045
+      ],
+      "distance": 120.32720358297017,
+      "elevation": 0,
+      "sg": -0.11763790000000007
+    },
+    {
+      "id": "69dd4c02bda627b6da7bbfd1",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f4b",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "rough",
+      "shotTo": "green",
+      "shotType": "chip",
+      "remainingDistance": 28.82,
+      "start": [
+        7.004322260131878,
+        51.23669077487045
+      ],
+      "end": [
+        7.00449002746849,
+        51.236866392384
+      ],
+      "distance": 22.754201853225045,
+      "elevation": 0,
+      "sg": -0.15290439999999972
+    },
+    {
+      "id": "69dd398abda627b6da711540",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f4b",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 6.56,
+      "start": [
+        7.00449002746849,
+        51.236866392384
+      ],
+      "end": [
+        7.004501390152561,
+        51.23693165793591
+      ],
+      "distance": 7.300185378015694,
+      "elevation": 0,
+      "sg": -0.07091840000000027
+    },
+    {
+      "id": "69dd398abda627b6da711572",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f4b",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 0.74,
+      "start": [
+        7.004501390152561,
+        51.23693165793591
+      ],
+      "end": [
+        7.004499043275842,
+        51.236925160765
+      ],
+      "distance": 0.740697739405267,
+      "elevation": 0,
+      "sg": 0.10270660000000009
+    },
+    {
+      "id": "69dd4c30bda627b6da7bfad9",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f4c",
+      "club": "677e4ffd1921a07acf05d6bb",
+      "shotFrom": "tee",
+      "shotTo": "rough",
+      "shotType": "teeShot",
+      "remainingDistance": 312.71,
+      "start": [
+        7.0078092,
+        51.23709099999999
+      ],
+      "end": [
+        7.006063599999999,
+        51.23828640000002
+      ],
+      "distance": 180.10219387226468,
+      "elevation": 0,
+      "sg": -0.12906430000000002
+    },
+    {
+      "id": "69dd4c30bda627b6da7bfb01",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f4c",
+      "club": "687a5e33bda627b6da62b377",
+      "shotFrom": "rough",
+      "shotTo": "fairway",
+      "shotType": "shotToGreen",
+      "remainingDistance": 149.99,
+      "start": [
+        7.006063599999999,
+        51.23828640000002
+      ],
+      "end": [
+        7.006104200000001,
+        51.23911100000001
+      ],
+      "distance": 91.73488934982397,
+      "elevation": 0,
+      "sg": -0.30694659999999985
+    },
+    {
+      "id": "69dd4c30bda627b6da7bfb16",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f4c",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "fairway",
+      "shotTo": "fairway",
+      "shotType": "pitch",
+      "remainingDistance": 58.89,
+      "start": [
+        7.006104200000001,
+        51.23911100000001
+      ],
+      "end": [
+        7.006077799059623,
+        51.239261859469764
+      ],
+      "distance": 16.87519302608507,
+      "elevation": 0,
+      "sg": -0.8574615000000003
+    },
+    {
+      "id": "69dd4c30bda627b6da7bfb34",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f4c",
+      "club": "699bf541bda627b6da75f332",
+      "shotFrom": "fairway",
+      "shotTo": "green",
+      "shotType": "pitch",
+      "remainingDistance": 42.04,
+      "start": [
+        7.006077799059623,
+        51.239261859469764
+      ],
+      "end": [
+        7.005925354247385,
+        51.23956152311223
+      ],
+      "distance": 34.970271681699884,
+      "elevation": 0,
+      "sg": -0.09549969999999997
+    },
+    {
+      "id": "69dd398abda627b6da71157d",
+      "number": 4,
+      "courseHole": "676a2724f5d32528a6c00f4c",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 8.68,
+      "start": [
+        7.005925354247385,
+        51.23956152311223
+      ],
+      "end": [
+        7.0059587298917085,
+        51.2396308556788
+      ],
+      "distance": 8.051940436887389,
+      "elevation": 0,
+      "sg": -0.07133079999999992
+    },
+    {
+      "id": "69dd398abda627b6da71158f",
+      "number": 5,
+      "courseHole": "676a2724f5d32528a6c00f4c",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 0.95,
+      "start": [
+        7.0059587298917085,
+        51.2396308556788
+      ],
+      "end": [
+        7.005971418891175,
+        51.23963404540763
+      ],
+      "distance": 0.9518936574196629,
+      "elevation": 0,
+      "sg": 0.19104480000000001
+    },
+    {
+      "id": "69dd4c4fbda627b6da7c4786",
+      "number": 0,
+      "courseHole": "676a2724f5d32528a6c00f4d",
+      "club": "687a5e33bda627b6da62b377",
+      "shotFrom": "tee",
+      "shotTo": "fairway",
+      "shotType": "teeShot",
+      "remainingDistance": 164.53,
+      "start": [
+        7.007265,
+        51.240775499999955
+      ],
+      "end": [
+        7.007982900000001,
+        51.24124600000002
+      ],
+      "distance": 72.35065459017814,
+      "elevation": 0,
+      "sg": -0.7448595
+    },
+    {
+      "id": "69dd4c4fbda627b6da7c4792",
+      "number": 1,
+      "courseHole": "676a2724f5d32528a6c00f4d",
+      "club": "699bf541bda627b6da75f32e",
+      "shotFrom": "fairway",
+      "shotTo": "green",
+      "shotType": "shotToGreen",
+      "remainingDistance": 92.73,
+      "start": [
+        7.007982900000001,
+        51.24124600000002
+      ],
+      "end": [
+        7.008597006430201,
+        51.24196548431277
+      ],
+      "distance": 90.70823820435594,
+      "elevation": 0,
+      "sg": 0.13715589999999978
+    },
+    {
+      "id": "69dd398bbda627b6da7115a2",
+      "number": 2,
+      "courseHole": "676a2724f5d32528a6c00f4d",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "green",
+      "shotType": "putt",
+      "remainingDistance": 9.99,
+      "start": [
+        7.008597006430201,
+        51.24196548431277
+      ],
+      "end": [
+        7.008723106729149,
+        51.241927831821954
+      ],
+      "distance": 9.725393868367263,
+      "elevation": 0,
+      "sg": -0.09787789999999985
+    },
+    {
+      "id": "69dd398bbda627b6da7115ca",
+      "number": 3,
+      "courseHole": "676a2724f5d32528a6c00f4d",
+      "club": "66b47e56f700c204fa71a531",
+      "shotFrom": "green",
+      "shotTo": "hole",
+      "shotType": "putt",
+      "remainingDistance": 1.06,
+      "start": [
+        7.008723106729149,
+        51.241927831821954
+      ],
+      "end": [
+        7.008732201199825,
+        51.241935477932714
+      ],
+      "distance": 1.0600223762646432,
+      "elevation": 0,
+      "sg": 0.2735813
+    }
+  ],
+  "sg_per_shot": {
+    "69dd494cbda627b6da7a32af": -0.16131560000000045,
+    "69dd494cbda627b6da7a32d6": -0.9704479999999998,
+    "69dd494cbda627b6da7a330e": 0.08994279999999977,
+    "69dd494dbda627b6da7a339e": -0.4882591999999999,
+    "69dd3987bda627b6da711057": -0.4150471,
+    "69dd3988bda627b6da71106e": -0.40563459999999996,
+    "69dd3988bda627b6da711094": 0.06903970000000004,
+    "69dd4a83bda627b6da7ad926": 0.16267169999999975,
+    "69dd4a83bda627b6da7ad932": -0.08398999999999957,
+    "69dd4a84bda627b6da7ad973": -0.44727570000000005,
+    "69dd4a84bda627b6da7ad97f": -0.6826035999999998,
+    "69dd4a84bda627b6da7ad9a5": -0.07610850000000013,
+    "69dd398bbda627b6da7115d9": -0.1796333000000001,
+    "69dd398bbda627b6da7115e6": 0.05720170000000002,
+    "69dd4ab4bda627b6da7aeddf": -0.31600189999999984,
+    "69dd4ab4bda627b6da7aee06": 0.5134915,
+    "69dd3989bda627b6da711490": 0.23103640000000003,
+    "69dd4afdbda627b6da7b1323": -0.055542499999999606,
+    "69dd4afdbda627b6da7b1356": 0.015595399999999593,
+    "69dd4afdbda627b6da7b1377": -0.8722968999999998,
+    "69dd4afdbda627b6da7b13e5": -0.6863834999999998,
+    "69dd4afdbda627b6da7b13ff": -0.7299114000000002,
+    "69dd4afebda627b6da7b1441": -0.17347080000000004,
+    "69dd3989bda627b6da71149e": -0.2530979,
+    "69dd3989bda627b6da7114b1": 0.08391140000000008,
+    "69dd4b35bda627b6da7b3198": 0.15833619999999993,
+    "69dd4b35bda627b6da7b31a6": -0.27083999999999975,
+    "69dd4b35bda627b6da7b31c5": -1.2260969,
+    "69dd4b35bda627b6da7b31df": -0.21799560000000007,
+    "69dd3989bda627b6da7114bd": -0.26530189999999987,
+    "69dd3989bda627b6da7114fd": 0.733136,
+    "69dd4bb4bda627b6da7b7caf": -0.8793766999999995,
+    "69dd4bb5bda627b6da7b7df3": -0.4119568,
+    "69dd4bb5bda627b6da7b7e00": -0.8680832,
+    "69dd4bb5bda627b6da7b7e0d": 0.12004759999999992,
+    "69dd398abda627b6da711509": -0.2013722,
+    "69dd398abda627b6da711530": 0.05720170000000002,
+    "69dd4c01bda627b6da7bbf53": -0.8519384000000003,
+    "69dd4c02bda627b6da7bbfa0": -0.11763790000000007,
+    "69dd4c02bda627b6da7bbfd1": -0.15290439999999972,
+    "69dd398abda627b6da711540": -0.07091840000000027,
+    "69dd398abda627b6da711572": 0.10270660000000009,
+    "69dd4c30bda627b6da7bfad9": -0.12906430000000002,
+    "69dd4c30bda627b6da7bfb01": -0.30694659999999985,
+    "69dd4c30bda627b6da7bfb16": -0.8574615000000003,
+    "69dd4c30bda627b6da7bfb34": -0.09549969999999997,
+    "69dd398abda627b6da71157d": -0.07133079999999992,
+    "69dd398abda627b6da71158f": 0.19104480000000001,
+    "69dd4c4fbda627b6da7c4786": -0.7448595,
+    "69dd4c4fbda627b6da7c4792": 0.13715589999999978,
+    "69dd398bbda627b6da7115a2": -0.09787789999999985,
+    "69dd398bbda627b6da7115ca": 0.2735813
+  },
+  "sg_per_hole": {
+    "676a2724f5d32528a6c00f45": -2.2817220000000002,
+    "676a2724f5d32528a6c00f46": -1.2497376999999998,
+    "676a2724f5d32528a6c00f47": 0.4285260000000002,
+    "676a2724f5d32528a6c00f48": -2.6711962,
+    "676a2724f5d32528a6c00f49": -1.0887621999999997,
+    "676a2724f5d32528a6c00f4a": -2.1835395999999996,
+    "676a2724f5d32528a6c00f4b": -1.0906925000000003,
+    "676a2724f5d32528a6c00f4c": -1.2692581,
+    "676a2724f5d32528a6c00f4d": -0.43200020000000006
+  },
+  "sg_total": -11.838382500000002,
+  "sg_categories": {
+    "Tee": -2.817091,
+    "Approach": -5.4591166,
+    "Short Game": -3.4008204000000006,
+    "Putt": -0.16135449999999962
+  }
+}

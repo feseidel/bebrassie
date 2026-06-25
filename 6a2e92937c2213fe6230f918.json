@@ -1,0 +1,293 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                 PLAYED ROUND                                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[93m_id                           [0m → [93m"6a2e92937c2213fe6230f918"[0m
+[93mroundRating                   [0m → [92m0[0m
+[93mscoreOnly                     [0m → [92mFalse[0m
+[93msignedRound                   [0m → [92mTrue[0m
+[93msignedRoundOnce               [0m → [92mTrue[0m
+[93mcourse                        [0m → [93m"676a271ff5d32528a6c008b9"[0m
+[93muser                          [0m → [93m"5c5439a24c2db044dc0c51ef"[0m
+[93mcourseTee                     [0m → [93m"676a2724f5d32528a6c00e88"[0m
+[93mpinPositions                  [0m → [95mdict[0m (18 keys)
+[93mroundType                     [0m → [93m"practice"[0m
+[93mscorecard                     [0m → [93m"6a2e92937c2213fe6230f8f6"[0m
+[93msharedHoles                   [0m → [96mlist[0m (0 items)
+[93mclubs                         [0m → [96mlist[0m (13 items)
+[93mparCounts                     [0m → [96mlist[0m (3 items)
+[93mcreatedAt                     [0m → [93m"2026-06-14T11:37:55.228Z"[0m
+[93mupdatedAt                     [0m → [93m"2026-06-14T15:58:37.632Z"[0m
+[93m__v                           [0m → [92m0[0m
+[93mweather                       [0m → [95mdict[0m (9 keys)
+[93mclubsDistances                [0m → [95mdict[0m (74 keys)
+[93mpercentCompleted              [0m → [92m100[0m
+[93mtotalHoles                    [0m → [92m18[0m
+[93mtotalHolesType                [0m → [93m"complete"[0m
+[93mtotalShots                    [0m → [92m108[0m
+[93mtotalToPar                    [0m → [92m36[0m
+[93maverageSpeed                  [0m → [92m3.9518251319777877[0m
+[93mbatteryFinish                 [0m → [92m0[0m
+[93mbatteryStart                  [0m → [92m50[0m
+[93mburnedCalories                [0m → [92m899[0m
+[93mfinishedAt                    [0m → [93m"2026-06-14T11:37:10.000Z"[0m
+[93mnote                          [0m → [93m"solo, back nine mit Janusz Kuzak (GCHD, 23,4)"[0m
+[93mstartedAt                     [0m → [93m"2026-06-14T07:04:02.000Z"[0m
+[93musedDevice                    [0m → [93m"ios"[0m
+[93muserAgent                     [0m → [93m"iPhone 15 Pro Max"[0m
+[93mwalkedDistance                [0m → [92m17989[0m
+[93mwalkedSteps                   [0m → [92m22487[0m
+[93mwaterConsumption              [0m → [92m910[0m
+[93mstartHole                     [0m → [93m"676a2724f5d32528a6c00f45"[0m
+[93museForHci                     [0m → [92mTrue[0m
+[93msd                            [0m → [92m30.5[0m
+[93mhci                           [0m → [92m22.1[0m
+[93mstrokesGained                 [0m → [95mdict[0m (20 keys)
+[93mfirAvg                        [0m → [92m42.857142857142854[0m
+[93mgirAvg                        [0m → [92m5.555555555555555[0m
+[93mhciAvg10                      [0m → [92m21.990000000000002[0m
+[93mfirAvg10                      [0m → [92m29.999999999999993[0m
+[93mgirAvg10                      [0m → [92m13.88888888888889[0m
+[93msgAvg10                       [0m → [92m-6.42041387[0m
+[93mwttAvg10                      [0m → [92m1.7388888888888885[0m
+[93mhasAiReport                   [0m → [92mTrue[0m
+[93maiReportId                    [0m → [93m"6a2ecddc7c2213fe6233f475"[0m
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                    COURSE                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[93m_id                           [0m → [93m"676a271ff5d32528a6c008b9"[0m
+[93mname                          [0m → [93m"Haan Dusseltal 1994  Golf Club"[0m
+[93mgolfClub                      [0m → [93m"676a2724f5d32528a6c00e12"[0m
+[93mdeprecated                    [0m → [92mFalse[0m
+[93mcourseData                    [0m → [95mdict[0m (5 keys)
+[93mcheckedAt                     [0m → [93m"2026-06-13T00:00:58.758Z"[0m
+[93mcreatedAt                     [0m → [93m"2024-12-24T03:14:44.440Z"[0m
+[93mupdatedAt                     [0m → [93m"2026-06-13T00:00:58.759Z"[0m
+[93m__v                           [0m → [92m0[0m
+[93mrating                        [0m → [92m3.52[0m
+[93maddress                       [0m → [93m"Pannschoppen 2, 42781 Haan"[0m
+[93mholes                         [0m → [92m18[0m
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                  COURSE TEE                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[93m_id                           [0m → [93m"676a2724f5d32528a6c00e88"[0m
+[93mcolor                         [0m → [93m"#FFFF00"[0m
+[93mtotalPar                      [0m → [92m72[0m
+[93mdistanceToGreen               [0m → [92m5756[0m
+[93mcourse                        [0m → [93m"676a271ff5d32528a6c008b9"[0m
+[93mlocations                     [0m → [96mlist[0m (18 items)
+[93mteeboxShapes                  [0m → [96mlist[0m (18 items)
+[93mdistance1To9                  [0m → [92m2938[0m
+[93mdistance10To18                [0m → [92m2818[0m
+[93mcolorName                     [0m → [93m"Yellow"[0m
+[93mname                          [0m → [93m"Yellow"[0m
+[93mratingMen                     [0m → [92m71.1[0m
+[93mratingWomen                   [0m → [92m0[0m
+[93mslopeMen                      [0m → [92m133[0m
+[93mslopeWomen                    [0m → [92m0[0m
+[93mcreatedAt                     [0m → [93m"2024-12-24T03:14:44.467Z"[0m
+[93mupdatedAt                     [0m → [93m"2024-12-24T03:14:44.467Z"[0m
+[93m__v                           [0m → [92m0[0m
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                 COURSE HOLES                                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[96mListe mit 18 Einträgen[0m
+[97mBeispiel:[0m
+{
+  "_id": "676a2724f5d32528a6c00f45",
+  "holeNumber": 1,
+  "parMen": 4,
+  "parWomen": 4,
+  "handicapMan": 7,
+  "handicapWomen": 7,
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      7.008050376074834,
+      51.23992839612642
+    ]
+  },
+  "courseTee": "676a2724f5d32528a6c00e88",
+  "course": "676a271ff5d32528a6c008b9",
+  "distanceToGreen": 336,
+  "createdAt": "2024-12-24T03:14:44.553Z",
+  "updatedAt": "2024-12-24T03:14:44.553Z",
+  "__v": 0
+}
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                   CLUB MAP                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[93m677e4ffd1921a07acf05d6bb      [0m → [93m"D1 (TaylorMade Qi35 Max)"[0m
+[93m67b601c828064f132f4bcce7      [0m → [93m"W5 (Ping G440 MAX)"[0m
+[93m67b601c828064f132f4bcce8      [0m → [93m"W7 (Ping G440 MAX)"[0m
+[93m67b601c828064f132f4bcce9      [0m → [93m"W9 (Ping G440 MAX)"[0m
+[93m687a5e33bda627b6da62b376      [0m → [93m"I6 (Titleist T250)"[0m
+[93m687a5e33bda627b6da62b37d      [0m → [93m"I7 (Titleist T250)"[0m
+[93m687a5e33bda627b6da62b377      [0m → [93m"I8 (Titleist T250)"[0m
+[93m687a5e33bda627b6da62b380      [0m → [93m"I9 (Titleist T250)"[0m
+[93m687a5e33bda627b6da62b37b      [0m → [93m"PW (Titleist T250)"[0m
+[93m699bf541bda627b6da75f32e      [0m → [93m"50° (Titleist SM 11)"[0m
+[93m699bf541bda627b6da75f332      [0m → [93m"54° (Titleist SM 11)"[0m
+[93m699bf541bda627b6da75f339      [0m → [93m"60° (Titleist SM 11)"[0m
+[93m66b47e56f700c204fa71a531      [0m → [93m"Putter (L.A.B. Golf DF 3)"[0m
+[93m5730b6e4fc70f6a85989f15b      [0m → [93m"Driver (Titleist 913 D2)"[0m
+[93m5e3d3b75a7cc8315ab244b2b      [0m → [93m"D1 (Callaway Mavrik MAX)"[0m
+[93m65a65b5dfc6e1c9ade0978f8      [0m → [93m"D1 (TaylorMade Qi10 Max)"[0m
+[93m677e53f51921a07acf05d71e      [0m → [93m"D1 (Callaway Elyte)"[0m
+[93m5730b6e3fc70f6a85989eba7      [0m → [93m"W3 (Callaway Steelhead III Fairway Wood)"[0m
+[93m677e53f51921a07acf05d720      [0m → [93m"W3 (Callaway Elyte)"[0m
+[93m5730b6ccfc70f6a85989a6a5      [0m → [93m"W5 (Callaway Great Big Bertha)"[0m
+[93m5730b6e2fc70f6a85989e6fe      [0m → [93m"W5 (Callaway Steelhead III Fairway Wood)"[0m
+[93m5730b6e2fc70f6a85989e7ba      [0m → [93m"W5 (TaylorMade RBZ)"[0m
+[93m5f1340158e4915781b0991ec      [0m → [93m"W5 (Callaway Mavrik MAX)"[0m
+[93m61dd83b673006f6df896e74e      [0m → [93m"W5 (TaylorMade Stealth PLUS)"[0m
+[93m677e53f51921a07acf05d722      [0m → [93m"W5 (Callaway Elyte)"[0m
+[93m5730b6e1fc70f6a85989e59a      [0m → [93m"W7 (TaylorMade Burner)"[0m
+[93m5e3d3b75a7cc8315ab244b28      [0m → [93m"W7 (Callaway Mavrik MAX)"[0m
+[93m5730b6e1fc70f6a85989e22d      [0m → [93m"H3 (Nike SQ Machspeed)"[0m
+[93m5730b6e0fc70f6a85989dfef      [0m → [93m"H4 (Callaway Heavenwood Hybrids)"[0m
+[93m5730b6e0fc70f6a85989e080      [0m → [93m"H4 (Ping G20)"[0m
+[93m5730b6e0fc70f6a85989e09a      [0m → [93m"H4 (Nike VR_S)"[0m
+[93m61dd992173006f6df89700a2      [0m → [93m"H4 (Callaway Rogue ST MAX)"[0m
+[93m677e53f51921a07acf05d7ad      [0m → [93m"H4 (Callaway Elyte)"[0m
+[93m61dd992173006f6df89700a1      [0m → [93m"H5 (Callaway Rogue ST MAX)"[0m
+[93m671b2f78eba9c56f082906a1      [0m → [93m"H5 (Callaway Big Bertha B23)"[0m
+[93m677e53f51921a07acf05d7ae      [0m → [93m"H5 (Callaway Elyte)"[0m
+[93m5730b6dbfc70f6a85989cce2      [0m → [93m"I4 (Bridgestone Precept Tour Premium Forged)"[0m
+[93m5730b6d9fc70f6a85989c914      [0m → [93m"I5 (Bridgestone Precept Tour Premium Forged)"[0m
+[93m58e503852066c32950b82029      [0m → [93m"I5 (Ping iBlade)"[0m
+[93m6401ec3d080769cbe4350675      [0m → [93m"I5 (Mizuno JPX 923 Hot Metal)"[0m
+[93m5730b6d8fc70f6a85989c543      [0m → [93m"I6 (Bridgestone Precept Tour Premium Forged)"[0m
+[93m5730b6d8fc70f6a85989c644      [0m → [93m"I6 (TaylorMade PSi)"[0m
+[93m58e503852066c32950b82028      [0m → [93m"I6 (Ping iBlade)"[0m
+[93m6401ec3d080769cbe4350676      [0m → [93m"I6 (Mizuno JPX 923 Hot Metal)"[0m
+[93m677e53f51921a07acf05d785      [0m → [93m"I6 (Callaway Elyte)"[0m
+[93m5730b6d7fc70f6a85989c16f      [0m → [93m"I7 (Bridgestone Precept Tour Premium Forged)"[0m
+[93m5730b6d7fc70f6a85989c272      [0m → [93m"I7 (TaylorMade PSi)"[0m
+[93m58e503852066c32950b82027      [0m → [93m"I7 (Ping iBlade)"[0m
+[93m6401ec3d080769cbe4350677      [0m → [93m"I7 (Mizuno JPX 923 Hot Metal)"[0m
+[93m677e53f51921a07acf05d786      [0m → [93m"I7 (Callaway Elyte)"[0m
+[93m5730b6d6fc70f6a85989bd9c      [0m → [93m"I8 (Bridgestone Precept Tour Premium Forged)"[0m
+[93m5730b6d6fc70f6a85989bea0      [0m → [93m"I8 (TaylorMade PSi)"[0m
+[93m58e503852066c32950b82026      [0m → [93m"I8 (Ping iBlade)"[0m
+[93m6401ec3d080769cbe4350665      [0m → [93m"I8 (Mizuno JPX 923 Hot Metal)"[0m
+[93m677e53f51921a07acf05d787      [0m → [93m"I8 (Callaway Elyte)"[0m
+[93m5730b6d4fc70f6a85989b9cd      [0m → [93m"I9 (Bridgestone Precept Tour Premium Forged)"[0m
+[93m5730b6d5fc70f6a85989bace      [0m → [93m"I9 (TaylorMade PSi)"[0m
+[93m58e503852066c32950b82025      [0m → [93m"I9 (Ping iBlade)"[0m
+[93m6401ec3d080769cbe4350666      [0m → [93m"I9 (Mizuno JPX 923 Hot Metal)"[0m
+[93m677e53f51921a07acf05d776      [0m → [93m"I9 (Callaway Elyte)"[0m
+[93m5730b6d4fc70f6a85989b6d2      [0m → [93m"PW (Acer XB)"[0m
+[93m5829d28386d43e7f1d26083f      [0m → [93m"PW (TaylorMade Psi)"[0m
+[93m58e503852066c32950b82023      [0m → [93m"PW (Ping iBlade)"[0m
+[93m6401ec3d080769cbe4350668      [0m → [93m"PW (Mizuno JPX 923 Hot Metal)"[0m
+[93m677e53f51921a07acf05d777      [0m → [93m"PW (Callaway Elyte)"[0m
+[93m66124e53b5a28cdfafb4951f      [0m → [93m"48° (Titleist SM 10)"[0m
+[93m677e53f51921a07acf05d779      [0m → [93m"AW (Callaway Elyte)"[0m
+[93m5829d28386d43e7f1d260779      [0m → [93m"GW (Cleveland RTX-3)"[0m
+[93m5730b6d2fc70f6a85989b2b1      [0m → [93m"SW (Nike Covert SW)"[0m
+[93m5829d28386d43e7f1d26077a      [0m → [93m"SW (Cleveland RTX-3)"[0m
+[93m66124e53b5a28cdfafb49522      [0m → [93m"54° (Titleist SM 10)"[0m
+[93m5730b6d0fc70f6a85989ae5f      [0m → [93m"LW (Cleveland 691 RTG)"[0m
+[93m5730b6d1fc70f6a85989afef      [0m → [93m"LW (Nike VR Forged)"[0m
+[93m5829d28386d43e7f1d26077b      [0m → [93m"LW (Cleveland RTX-3)"[0m
+[93m66124e53b5a28cdfafb49525      [0m → [93m"60° (Titleist SM 10)"[0m
+[93m5730b6cffc70f6a85989ad37      [0m → [93m"Putter (Nike Ignite 005)"[0m
+[93m58e503852066c32950b8204d      [0m → [93m"Putter (TaylorMade Spider Tour Red)"[0m
+[93m5c64118b3cb84d64692248fa      [0m → [93m"Putter (Odyssey Stroke Lab Seven)"[0m
+[93m5c64118b3cb84d6469224962      [0m → [93m"Putter (Scotty Cameron Phantom X 7)"[0m
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                    CLUBS                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[96mListe mit 79 Einträgen[0m
+[97mBeispiel:[0m
+{
+  "_id": "677e4ffd1921a07acf05d6bb",
+  "clubType": "driver",
+  "clubName": "Qi35 Max",
+  "clubShortcut": "D1",
+  "manufacturerName": "TaylorMade",
+  "isDefault": false,
+  "inDefaultUserBag": false,
+  "createdAt": "2025-01-08T10:14:21.725Z",
+  "updatedAt": "2025-06-17T11:22:56.449Z",
+  "__v": 0
+}
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                    SG MAP                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                    SHOTS                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+[96mListe mit 107 Einträgen[0m
+[97mBeispiel:[0m
+{
+  "_id": "6a2ea6cbe7a7a89ab4eda073",
+  "courseHole": "676a2724f5d32528a6c00f45",
+  "number": 0,
+  "playedRound": "6a2e92937c2213fe6230f918",
+  "user": "5c5439a24c2db044dc0c51ef",
+  "verified": true,
+  "__v": 0,
+  "calculatedDistance": 165.33,
+  "club": "67b601c828064f132f4bcce8",
+  "createdAt": "2026-06-14T13:04:11.795Z",
+  "destination": {
+    "type": "Point",
+    "coordinates": [
+      7.0102592,
+      51.24062029999999
+    ]
+  },
+  "elevation": -5.947845458984403,
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      7.009976143599901,
+      51.24209653512219
+    ]
+  },
+  "remainingDistance": 325.99,
+  "shotFrom": "tee",
+  "shotTo": "fairway",
+  "shotType": "teeShot",
+  "source": "web",
+  "updatedAt": "2026-06-14T15:58:37.616Z",
+  "deviation": {
+    "xDeviation": -3.733917193336954,
+    "yDeviation": -160.70216995073926,
+    "degree": -1.2941141199325443
+  },
+  "strokesGained": {
+    "PGA": -0.23999999999999977,
+    "LPGA": -0.3874692999999998,
+    "MEN1": -0.23102440000000035,
+    "MEN3": -0.24592599999999987,
+    "MEN5": -0.26183630000000013,
+    "MEN7": -0.26660720000000016,
+    "MEN9": -0.27960350000000034,
+    "MEN18": -0.2671519,
+    "MEN27": -0.06773089999999993,
+    "MEN36": 0.13964519999999947,
+    "WOMEN1": -0.3778128999999999,
+    "WOMEN3": -0.3676735,
+    "WOMEN5": -0.3562270999999999,
+    "WOMEN7": -0.33022810000000025,
+    "WOMEN9": -0.2973771999999997,
+    "WOMEN18": 0.02124649999999928,
+    "WOMEN27": 0.23968269999999947,
+    "WOMEN36": 0.4624613999999996,
+    "MEN_SCRATCH": -0.2264128000000003,
+    "WOMEN_SCRATCH": -0.38231550000000025
+  },
+  "strokesGainedType": "fromTee"
+}
+
+Dump abgeschlossen.
+

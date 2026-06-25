@@ -1,0 +1,12 @@
+
+### PlayedRound → Metadaten, Scorecard, Course, Tee 
+GET /api/v1/PlayedRound/<roundId>?populate=clubs,scorecard,courseTee,startHole
+
+### CourseHole → Par, HCP, Tee‑Koordinaten 
+GET /api/v1/CourseHole?query={"course":"<courseId>","courseTee":"<teeId>"}
+
+### Shot → alle Schläge der Runde
+GET /api/v1/Shot?limit=999&query={"playedRound":"<roundId>"}
+
+
+
